@@ -6,3 +6,5 @@ plugin.msgpackz
 herdr/dot-config/herdr/.plugins.lock
 herdr/dot-config/herdr/session.json
 herdr/dot-config/herdr/session-snapshots/
+herdr/dot-config/herdr/*.log
+herdr/dot-config/herdr/herdr.sock*
