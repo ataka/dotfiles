@@ -110,6 +110,7 @@ install-cui: install-bat
 	brew install imagemagick
 	brew install jq
 	brew install just
+	brew install kanata
 	brew tap laishulu/homebrew
 	brew install macism
 	brew install mas

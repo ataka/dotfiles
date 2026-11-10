@@ -6,6 +6,7 @@ stow $argv --target ~ screen tmux zsh
 # ~/.config に置く設定ファイル
 stow $argv --dotfiles --target ~ aerospace atuin bat git jankyborders karabiner nushell sketchybar starship wezterm zsh-abbr
 stow $argv --dotfiles --target ~ herdr
+stow $argv --dotfiles --target ~ kanata
 
 # ~/Library/Developer/Xcode に置く設定ファイル
 stow $argv --target ~/Library/Developer/Xcode Xcode
