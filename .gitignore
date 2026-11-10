@@ -1,3 +1,8 @@
 automatic_backups
 history.txt
 plugin.msgpackz
+
+# herdr runtime state
+herdr/dot-config/herdr/.plugins.lock
+herdr/dot-config/herdr/session.json
+herdr/dot-config/herdr/session-snapshots/
