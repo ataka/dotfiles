@@ -147,5 +147,9 @@ config.disable_default_key_bindings = true
 -- Leaderキーを設定する
 config.leader = { key = "q", mods = "CTRL", timeout_milliseconds = 2000 }
 
+-- Kitty キーボードプロトコルを有効にする
+-- アプリが要求したときに Ctrl+2 などを区別して送れるようにする (herdr の prefix+ctrl+2 など)
+config.enable_kitty_keyboard = true
+
 -- Return configuration
 return config
