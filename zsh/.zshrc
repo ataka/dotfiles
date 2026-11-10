@@ -83,6 +83,14 @@ elif [ "$TERM_PROGRAM" = "WezTerm" ]; then
   }
 
 #
+# Herdr
+# ------------------------------------------------------------------------------
+
+elif [ "$TERM_PROGRAM" = "herdr" ]; then
+  export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
+  eval "$(starship init zsh)"
+
+#
 # Ghostty
 # ------------------------------------------------------------------------------
 
