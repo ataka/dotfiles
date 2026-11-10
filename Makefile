@@ -106,6 +106,7 @@ install-cui: install-bat
 	brew install git-filter-repo
 	brew install gnuplot
 	brew install haskell-stack
+	brew install herdr
 	brew install imagemagick
 	brew install jq
 	brew install just
