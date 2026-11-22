@@ -84,7 +84,7 @@ install-cui: install-bat
 	brew install --cask fontforge
 	brew install --cask ghostty
 	brew install --cask keycastr
-	brew install --cask mouseless@preview
+#	brew install --cask mouseless@preview
 	brew install --cask raycast
 	brew install --cask tinycast@beta
 	brew install --cask wezterm
