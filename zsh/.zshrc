@@ -103,7 +103,8 @@ elif [ "$TERM_PROGRAM" = "ghostty" ]; then
 # ------------------------------------------------------------------------------
 
 else
-  eval "$(oh-my-posh init zsh --config $(brew --prefix oh-my-posh)/themes/powerlevel10k_rainbow.omp.json)"
+# oh-my-posh はもはやインストールしていない
+#  eval "$(oh-my-posh init zsh --config $(brew --prefix oh-my-posh)/themes/powerlevel10k_rainbow.omp.json)"
 fi
 
 #
