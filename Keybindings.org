@@ -138,6 +138,32 @@ Aliases
 | =⇧ ⌘ .= | 隠しフォルダーを表示する |      |
 |         |                          |      |
 
+** Herdr
+
+=LEADER=
+
+LEADER = =Ctrl h=
+
+| Key          | Feature                        | Type       |
+|--------------+--------------------------------+------------|
+| =LEADER ⌃ 2= | ペインを上下に分割             | Pane       |
+| =LEADER ⌃ 3= | ペインを左右に分割             | Pane       |
+| =LEADER g=   | goto                           | Navigation |
+| =LEADER h=   | 左のペインへ移動               | Pane       |
+| =LEADER j=   | 下のペインへ移動               | Pane       |
+| =LEADER k=   | 上のペインへ移動               | Pane       |
+| =LEADER l=   | 右のペインへ移動               | Pane       |
+| =LEADER w=   | Navigation Mode                | Navigation |
+| =LEADER ⇧ n= | 新しいワークスペースを作成する | Workspace  |
+
+*** Navigation Mode
+
+| Key   | Feature              | Type            |
+|-------+----------------------+-----------------|
+| =⌃ n= | 次のワークスペースへ | Navigation Mode |
+| =⌃ p= | 前のワークスペースへ | Navigation Mode |
+|       |                      |                 |
+
 ** HomeRow
 
 *** Click Mode
