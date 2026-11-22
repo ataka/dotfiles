@@ -9,10 +9,10 @@
 
 ** =Option=
 
-| Key       | Feature      | App     |
-|-----------+--------------+---------|
-| =⌥ Space= | Raycast 起動 | Raycast |
-|           |              |         |
+| Key       | Feature       | App      |
+|-----------+---------------+----------|
+| =⌥ Space= | Tinycast 起動 | Tinycast |
+|           |               |          |
 
 ** =Cmmand=
 
@@ -44,7 +44,7 @@
 | =⌃ ⌘ n= | Search Notes               | Raycast   |
 | =⌃ ⌘ p= | クイックアクセスを起動する | 1Password |
 | =⌃ ⌘ t= | Start/Stop Toggl           | Raycast   |
-| =⌃ ⌘ y= | Clipboard History 起動     | Raycast   |
+| =⌃ ⌘ y= | Clipboard History 起動     | Tinycast  |
 
 ** =Option + Shift=
 
@@ -62,10 +62,11 @@
 
 ** =Option + Command=
 
-| Key         | Feature                           | App    |
-|-------------+-----------------------------------+--------|
-| =⌥ ⌘ Space= | Finder の検索ウィンドウを表示する | System |
-| =⌥ ⌘ d=     | Dock の表示・非表示をトグルする   | System |
+| Key         | Feature                           | App     |
+|-------------+-----------------------------------+---------|
+| =⌥ ⌘ Space= | Raycast を起動する                | Raycast |
+| =⌥ ⌘ f=     | Finder の検索ウィンドウを表示する | System  |
+| =⌥ ⌘ d=     | Dock の表示・非表示をトグルする   | System  |
 
 
 ** =Shift + Command=
