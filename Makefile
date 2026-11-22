@@ -89,7 +89,7 @@ install-application:
 	brew install --cask keycastr
 #	brew install --cask mouseless@preview
 	brew install --cask y3owk1n/tap/neru
-	brew install --cask raycast
+#	brew install --cask raycast
 	brew install --cask abue-ammar/tinycast/tinycast@beta
 	brew install --cask wezterm
 	brew install --formula FelixKratz/formulae/borders
