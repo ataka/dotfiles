@@ -37,6 +37,7 @@ sync:
 .PHONY: trust
 trust:
 	brew trust --cask nikitabobko/tap/aerospace
+	brew trust --cask y3owk1n/tap/neru
 	brew trust --formula FelixKratz/formulae/borders
 	brew trust --formula FelixKratz/formulae/sketchybar
 # 	brew trust --formula jandedobbeleer/oh-my-posh/oh-my-posh もう oh-my-posh はいいや
@@ -86,6 +87,7 @@ install-cui: install-bat
 	brew install --cask ghostty
 	brew install --cask keycastr
 #	brew install --cask mouseless@preview
+	brew install --cask y3owk1n/tap/neru
 	brew install --cask raycast
 	brew install --cask tinycast@beta
 	brew install --cask wezterm
