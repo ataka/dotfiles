@@ -256,7 +256,7 @@ KMonad を取得します。
 Karabiner-DriverKit-VirtualHIDDevice をインストール (対話的) します
 
 #+begin_src
-  open c_src/mac/Karabiner-DriverKit-VirtualHIDDevice/dist/Karabiner-DriverKit-VirtualHIDDevice-5.0.0.pkg
+  open c_src/mac/Karabiner-DriverKit-VirtualHIDDevice/dist/Karabiner-DriverKit-VirtualHIDDevice-6.8.0.pkg
 #+end_src
 
 Karabiner-DriverKit-VirtualHIDDevice をインストール後に Activate (対話的) します
@@ -274,6 +274,7 @@ sudo '/Library/Application Support/org.pqrs/Karabiner-DriverKit-VirtualHIDDevice
 #+end_src
 
 Daemon 起動は kmonad 実行前に必須?
+password 入力後に入力が返って来ない。そういうものだっけ?
 
 ビルドして ~/.local/bin にインストールします。
 
