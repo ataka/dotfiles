@@ -174,8 +174,8 @@ navigate_workspace_down = ["down", "ctrl+n"]
 # headless_cols = 120
 # headless_rows = 40
 
-# [worktrees]
-# directory = "~/.herdr/worktrees"
+[worktrees]
+directory = "~/project/worktrees"
 
 [ui]
 # Sidebar width (auto-scaled based on workspace names, this sets the default)
