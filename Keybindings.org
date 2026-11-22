@@ -232,15 +232,32 @@ LEADER = =Ctrl h=
 
 =LEADER=
 
-LEADER = =Ctrl q=
+LEADER = =Ctrl t=
 
 =Cmd q= で WezTerm 終了だから間違えやすそうで嫌だなぁ。
 
-| Key        | Feature             | Type |
-|------------+---------------------+------|
-| =LEADER 2= | ペインを上下に分割  | Pane |
-| =LEADER 3= | ペインを左右に分割  | Pane |
-| =LEADER 0= | ペインを 1 つに戻す | Pane |
+| Key          | Feature                              | Type      |
+|--------------+--------------------------------------+-----------|
+| =LEADER 2=   | ペインを上下に分割                   | Pane      |
+| =LEADER 3=   | ペインを左右に分割                   | Pane      |
+| =LEADER 0=   | ペインを 1 つに戻す                  | Pane      |
+| =LEADER c=   | 名前を付けてワークスペースを作成する | Workspace |
+| =LEADER r=   | ワークスペースの名前を変更する       | Workspace |
+| =LEADER w=   | ワークスペースを選んで切り替える     | Workspace |
+| =LEADER W=   | ワークスペースのランチャーを表示する | Workspace |
+| =LEADER ⌃ t= | =Ctrl t= そのものを送る              | Key       |
+
+=Control=
+
+| Key     | Feature            | Type |
+|---------+--------------------+------|
+| =⌃ Tab= | 次のタブへ移動する | Tab  |
+
+=Command=
+
+| Key   | Feature              | Type |
+|-------+----------------------+------|
+| =⌘ t= | 新しいタブを作成する | Tab  |
 
 
 ** Xcode
