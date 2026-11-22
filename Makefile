@@ -129,6 +129,7 @@ install-cui: install-bat
 	brew install meetingbar
 	brew install nushell
 	brew install pandoc
+	brew install pass
 	brew install ripgrep
 	brew install screen
 	brew install starship
