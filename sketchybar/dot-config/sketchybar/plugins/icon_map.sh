@@ -1387,5 +1387,5 @@ function __icon_map() {
 }
 ### END-OF-ICON-MAP
 
-__icon_map $1
-echo $icon_result
+__icon_map "$1"
+echo "$icon_result"
