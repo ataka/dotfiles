@@ -100,7 +100,7 @@ install-application:
 	brew install --formula olets/tap/zsh-abbr
 	brew install deskpad
 
-.PHONE: install-cui
+.PHONY: install-cui
 install-cui: install-bat
 	brew tap FelixHerrmann/tap
 	brew install swift-package-list
@@ -172,7 +172,7 @@ install-programming: install-programming-bash install-programming-lua install-pr
 install-programming-bash:
 	brew install bash-language-server
 
-.PHONE: install-programming-lua
+.PHONY: install-programming-lua
 install-programming-lua:
 	brew install lua
 	brew install lua-language-server
@@ -182,7 +182,7 @@ install-programming-ruby:
 	brew install rbenv
 	brew install ruby-build
 
-.PHONE: install-programming-ruby-version
+.PHONY: install-programming-ruby-version
 install-programming-ruby-version:
 	rbenv install 4.0.1
 
@@ -241,6 +241,6 @@ install-for-support:
 # 過去に使っていたアプリ
 # ------------------------------------------------------------------------------
 
-.PHONE: install-archived
+.PHONY: install-archived
 install-archived:
 	brew install --cask karabiner-elements
