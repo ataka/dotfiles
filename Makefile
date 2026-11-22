@@ -157,6 +157,7 @@ install-bat:
 
 .PHONY: install-font
 install-font:
+	brew install --cask font-biz-udpgothic
 	brew install --cask font-hack-nerd-font
 	brew install --cask font-jetbrains-mono-nerd-font
 	brew install --cask font-noto-serif-hentaigana
