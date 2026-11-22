@@ -9,7 +9,9 @@
 )
 
 (defsrc
+  ' , . p y  f g c r l
   a o e u i  d h t n s
+      lctrl  rctrl
 )
 
 ;; met -> Command
@@ -17,7 +19,22 @@
 ;; sft -> Shift
 ;; ctl -> Control
 
+;; hyp -> hyper
+;; sup -> super
+
 (defalias
+  met_' (tap-hold-next-release 200 ' rmet)
+  hyp_, (tap-hold-next-release 200 , ralt)
+  sup_. (tap-hold-next-release 200 . rctl)
+  alt_p (tap-hold-next-release 200 p lalt)
+  ctl_y (tap-hold-next-release 200 y lctl)
+
+  ctl_f (tap-hold-next-release 200 f lctl)
+  alt_g (tap-hold-next-release 200 g lalt)
+  sup_c (tap-hold-next-release 200 c rctl)
+  hyp_r (tap-hold-next-release 200 r ralt)
+  met_l (tap-hold-next-release 200 l rmet)
+
   met_a (tap-hold-next-release 200 a lmet)
   sft_o (tap-hold-next-release 200 o lsft)
   alt_e (tap-hold-next-release 200 e lalt)
@@ -30,5 +47,7 @@
 )
 
 (deflayer homerowmods
-  @met_a @sft_o @alt_e @ctl_u i  d @ctl_h @alt_t @sft_n @met_s
+  @met_' @hyp_, @sup_. @alt_p @ctl_y  @ctl_f @alt_g @sup_c @hyp_r @met_l
+  @met_a @sft_o @alt_e @ctl_u      i       d @ctl_h @alt_t @sft_n @met_s
+                        lctrl                 lctrl
 )
