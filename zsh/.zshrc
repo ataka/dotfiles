@@ -396,6 +396,13 @@ export HOMEBREW_AUTO_UPDATE_SECS=600
 export HOMEBREW_NO_ASK=1
 
 #
+# pass
+# ------------------------------------------------------------------------------
+pass() {
+  PATH="$HOME/.local/libexec/pass-concealed:$PATH" command pass "$@"
+}
+
+#
 # Rbenv
 # ------------------------------------------------------------------------------
 #
