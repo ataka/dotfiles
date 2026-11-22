@@ -42,7 +42,7 @@ trust:
 	brew trust --formula jandedobbeleer/oh-my-posh/oh-my-posh
 	brew trust --formula lusingander/tap/serie
 	brew trust --formula olets/tap/zsh-abbr
-	brew trust --formula FelixHerrmann/tap/swift-package-listn
+	brew trust --formula FelixHerrmann/tap/swift-package-list
 	brew trust --formula laishulu/homebrew/macism
 	brew trust --formula asmvik/formulae/skhd
 	brew trust --tap abue-ammar/tinycast
