@@ -6,3 +6,5 @@ abbr cw='cd $(git-preview-worktree)'
 abbr cr='cd $(git rev-parse --show-toplevel)'
 # Wezterm imgcat
 abbr wimgcat='wezterm imgcat'
+# Secure pass-concealed pbcopy
+abbr spbcopy='~/.local/libexec/pass-concealed/pbcopy'
