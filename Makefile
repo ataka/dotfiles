@@ -39,7 +39,7 @@ trust:
 	brew trust --cask nikitabobko/tap/aerospace
 	brew trust --formula FelixKratz/formulae/borders
 	brew trust --formula FelixKratz/formulae/sketchybar
-	brew trust --formula jandedobbeleer/oh-my-posh/oh-my-posh
+# 	brew trust --formula jandedobbeleer/oh-my-posh/oh-my-posh もう oh-my-posh はいいや
 	brew trust --formula lusingander/tap/serie
 	brew trust --formula olets/tap/zsh-abbr
 	brew trust --formula FelixHerrmann/tap/swift-package-list
@@ -92,7 +92,7 @@ install-cui: install-bat
 	brew install --formula FelixKratz/formulae/borders
 	brew install --formula FelixKratz/formulae/sketchybar
 	brew install --formula asmvik/formulae/skhd
-	brew install --formula jandedobbeleer/oh-my-posh/oh-my-posh
+#	brew install --formula jandedobbeleer/oh-my-posh/oh-my-posh # oh-my-posh はもう外す
 	brew install --formula lusingander/tap/serie
 	brew install --formula olets/tap/zsh-abbr
 	brew tap FelixHerrmann/tap
