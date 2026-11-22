@@ -11,4 +11,4 @@ stow $argv --dotfiles --target ~ skhd
 stow $argv --dotfiles --target ~ neru
 
 # ~/Library/Developer/Xcode に置く設定ファイル
-stow $argv --target ~/Library/Developer/Xcode Xcode
+# stow $argv --target ~/Library/Developer/Xcode Xcode
