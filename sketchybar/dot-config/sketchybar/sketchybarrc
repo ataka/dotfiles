@@ -44,7 +44,6 @@ sketchybar --default "${default[@]}"
 # -- Left Side Items --
 
 source $ITEM_DIR/spaces.sh
-source $ITEM_DIR/front_app.sh
 
 # -- Right Side Items --
 
@@ -54,6 +53,12 @@ source $ITEM_DIR/volume.sh
 source $ITEM_DIR/battery.sh
 source $ITEM_DIR/text_input.sh
 # source $ITEM_DIR/cpu.sh
+
+# -- Left Side (wide display) / Right Side (compact display) Items --
+# 右側に置くアイテムは後から追加したものほど左に並ぶ。
+# 狭い画面では右側の一番左端に表示したいので、右側のアイテムの最後に追加する。
+
+source $ITEM_DIR/front_app.sh
 
 ##### Force all scripts to run the first time (never do this in a script) #####
 sketchybar --update
