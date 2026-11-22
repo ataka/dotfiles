@@ -75,12 +75,12 @@ on-window-detected = [
     run = 'layout floating'
   },
   {
-    if = 'test %{app-bundle-id} = com.apple.iphonesimulator',
+    if = 'test %{app-bundle-id} = com.apple.FaceTime',
     check-further-callbacks = true,
     run = 'layout floating'
   },
   {
-    if = 'test %{app-bundle-id} = com.apple.FaceTime',
+    if = 'test %{app-bundle-id} = com.apple.iphonesimulator',
     check-further-callbacks = true,
     run = 'layout floating'
   },
