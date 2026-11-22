@@ -54,7 +54,7 @@ trust:
 # ============================================================
 
 .PHONY: install
-install: install-pre install-emacs-requires install-cui install-font install-programming
+install: install-pre install-emacs-requires install-application install-cui install-font install-programming
 
 .PHONY: install-pre
 install-pre:
@@ -80,8 +80,9 @@ install-emacs-requires:
 	brew install dbus
 	brew install little-cms2
 
-.PHONE: install-cui
-install-cui: install-bat
+# 主に /Applications 下にインストールされるアプリたち
+.PHONY: install-application
+install-application:
 	brew install --cask nikitabobko/tap/aerospace
 	brew install --cask fontforge
 	brew install --cask ghostty
@@ -89,20 +90,23 @@ install-cui: install-bat
 #	brew install --cask mouseless@preview
 	brew install --cask y3owk1n/tap/neru
 	brew install --cask raycast
-	brew install --cask tinycast@beta
+	brew install --cask abue-ammar/tinycast/tinycast@beta
 	brew install --cask wezterm
 	brew install --formula FelixKratz/formulae/borders
-	brew install --formula FelixKratz/formulae/sketchybar
-	brew install --formula asmvik/formulae/skhd
 #	brew install --formula jandedobbeleer/oh-my-posh/oh-my-posh # oh-my-posh はもう外す
 	brew install --formula lusingander/tap/serie
+	brew install --formula FelixKratz/formulae/sketchybar
+	brew install --formula asmvik/formulae/skhd
 	brew install --formula olets/tap/zsh-abbr
+	brew install deskpad
+
+.PHONE: install-cui
+install-cui: install-bat
 	brew tap FelixHerrmann/tap
 	brew install swift-package-list
 	brew install atuin
 	brew install cmake
 	brew install coreutils
-	brew install deskpad
 	brew install eza
 	brew install fd
 	brew install fzf
