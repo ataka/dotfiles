@@ -42,7 +42,6 @@ Aliases
 
 | Key         | Feature              | App    |
 |-------------+----------------------+--------|
-| =⌃ ⌥ Space= | Spotlight を起動する | System |
 |             |                      |        |
 
 
@@ -50,7 +49,6 @@ Aliases
 
 | Key     | Feature                    | App       |
 |---------+----------------------------+-----------|
-| =⌃ ⌘ m= | Search Menu Items          | Raycast   |
 | =⌃ ⌘ n= | Search Notes               | Raycast   |
 | =⌃ ⌘ p= | クイックアクセスを起動する | 1Password |
 | =⌃ ⌘ t= | Start/Stop Toggl           | Raycast   |
@@ -58,17 +56,21 @@ Aliases
 
 ** =Option + Shift=
 
-| Key         | Feature                          | App        |
-|-------------+----------------------------------+------------|
-| =⌥ ⇧ Space= | HomeRow 起動                     | HomeRow    |
-| =⌥ ⇧ h=     | ウィンドウ・フォーカスを左に移す | Aerospace  |
-| =⌥ ⇧ j=     | ウィンドウ・フォーカスを下に移す | Aerospace  |
-| =⌥ ⇧ k=     | ウィンドウ・フォーカスを上に移す | Aerospace  |
-| =⌥ ⇧ l=     | ウィンドウ・フォーカスを右に移す | Aerospace  |
-| =⌥ ⇧ m=     | ミーティングを開く               | MeetingBar |
-| =⌥ ⇧ n=     | 通知センターを表示               | System     |
-| =⌥ ⇧ s=     | HomeRow Searchモード             | HomeRow    |
-| =⌥ ⇧ v=     | HomeRow Scrollモード             | HomeRow    |
+| Key         | Feature                           | App       |
+|-------------+-----------------------------------+-----------|
+| =⌥ ⇧ Space= | Neru 起動                         | Neru      |
+| =⌥ ⇧ e=     | 日本語入力オフ (英数)             | skhd      |
+| =⌥ ⇧ g=     | Neru Grid モード                  | Neru      |
+| =⌥ ⇧ h=     | ウィンドウ・フォーカスを左に移す  | Aerospace |
+| =⌥ ⇧ i=     | Search Menu Items                 | Tinycast  |
+| =⌥ ⇧ j=     | ウィンドウ・フォーカスを下に移す  | Aerospace |
+| =⌥ ⇧ k=     | ウィンドウ・フォーカスを上に移す  | Aerospace |
+| =⌥ ⇧ l=     | ウィンドウ・フォーカスを右に移す  | Aerospace |
+| =⌥ ⇧ m=     | ウィンドウの中心にマウスを移す    | Aerospace |
+| =⌥ ⇧ t=     | 日本語入力オン (かな)             | skhd      |
+| =⌥ ⇧ v=     | Neru Scrollモード(マウス移動あり) | Neru      |
+| =⌥ ⇧ w=     | Neru Scrollモード(マウス移動なし) | Neru      |
+|             |                                   |           |
 
 ** =Option + Command=
 
@@ -81,11 +83,26 @@ Aliases
 
 ** =Shift + Command=
 
-| Key     | Feature                                | App    |
-|---------+----------------------------------------+--------|
-| =⇧ ⌘ 3= | 画面のピクチャをファイルとして保存     | System |
-| =⇧ ⌘ 4= | 選択部分のピクチャをファイルとして保存 | System |
-| =⇧ ⌘ 5= | スクリーンショットと収録のオプション   | System |
+| Key         | Feature                                | App    |
+|-------------+----------------------------------------+--------|
+| =⇧ ⌘ 3=     | 画面のピクチャをファイルとして保存     | System |
+| =⇧ ⌘ 4=     | 選択部分のピクチャをファイルとして保存 | System |
+| =⇧ ⌘ 5=     | スクリーンショットと収録のオプション   | System |
+| =⇧ ⌘ Space= | Spotlight を起動する                   | System |
+
+** =Control + Option + Shift=
+
+| Key           | Feature              | App     |
+|---------------+----------------------+---------|
+| =⌃ ⌥ ⇧ Space= | HomeRow 起動         | HomeRow |
+| =⌃ ⌥ ⇧ s=     | HomeRow Searchモード | HomeRow |
+| =⌃ ⌥ ⇧ v=     | HomeRow Scrollモード | HomeRow |
+
+** =Control + Option + Command=
+
+| Key           | Feature                  | App       |
+|---------------+--------------------------+-----------|
+| =⌃ ⌥ ⌘ Space= | Mouseless free mode 起動 | Mouseless |
 
 ** =Control + Shift + Command=
 
@@ -98,15 +115,16 @@ Aliases
 
 | Key           | Feature                           | App       |
 |---------------+-----------------------------------+-----------|
-| =⌥ ⇧ ⌘ Space= | Mouseless overlay 起動            | Mouseless |
-| =⌥ ⇧ ⌘ m=     | Mouseless free mode 起動          | Mouseless |
+| =⌥ ⇧ ⌘ Space= | Neru Recursive Grid モード        | Neru      |
+| =⌥ ⇧ ⌘ m=     | モニターの中心にマウスを移す      | Aerospace |
 | =⌥ ⇧ ⌘ y=     | PastePal (Clipboard History) 起動 | PastePal  |
 
 ** =Control + Option + Shift + Command=
 
-| Key         | Feature              | App      |
-|-------------+----------------------+----------|
-| =⌃ ⌥ ⇧ ⌘ p= | PastePal Stack Paste | PastePal |
+| Key             | Feature                | App       |
+|-----------------+------------------------+-----------|
+| =⌃ ⌥ ⇧ ⌘ Space= | Mouseless overlay 起動 | Mouseless |
+| =⌃ ⌥ ⇧ ⌘ p=     | PastePal Stack Paste   | PastePal  |
 
 
 * Application Specified Keybindings
