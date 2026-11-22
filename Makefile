@@ -13,7 +13,7 @@ unlink:
 
 .PHONY: setup
 setup:
-	brew install gnu-m4
+	brew install m4
 	brew install stow
 	brew install unison
 
