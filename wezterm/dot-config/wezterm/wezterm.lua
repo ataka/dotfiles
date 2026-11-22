@@ -12,17 +12,86 @@ config.use_ime = true
 config.max_fps = 120
 
 -- フォント
--- config.font = wezterm.font("UDEV Gothic NFLG", {weight="Regular", stretch="Normal", style="Normal"})
+-- font_style を書き換えると切り替わる (ホット・リロードですぐ反映される)。
+--   'monokomachi80' : MonoKomachi80 (MonoKomachi の日本語を平体 80% にしたもの)
+--   'monokomachi'   : MonoKomachi (MonoLisa r1 + BIZ UDGothic 1.25 倍を合成したフォント)
+--   'monolisa'      : MonoLisa r1 + BIZ UDGothic をフォールバックで組み合わせる (以前の設定)
+--   'udev'          : UDEV Gothic NFLG (Nerd Font 入り)
+local font_style = 'monokomachi80'
 
-config.font = wezterm.font_with_fallback {
-  {
-    family = 'UDEV Gothic NFLG',
-    weight = 'Regular',
-    stretch = "Normal",
-    style = "Normal",
-  },
-  'Noto Color Emoji',
-}
+local font_setups = {}
+
+-- MonoKomachi / MonoKomachi80 は、日本語も含めて 1 つのフォントになっている。
+-- イタリック・太字も同じファミリーにあり、イタリックでも日本語は直立になる。
+-- Nerd Font のアイコンは含まないので、Symbols Nerd Font Mono をフォールバックに入れる。
+local function monokomachi(family)
+  local function font(attrs)
+    attrs.family = family
+    return wezterm.font_with_fallback {
+      attrs,
+      'Symbols Nerd Font Mono',
+      'Noto Color Emoji',
+    }
+  end
+  return function()
+    config.font = font { weight = 'Regular' }
+    -- 太字は WezTerm の既定で SemiBold になる。
+    -- 太字のイタリックだけ、'monolisa' と同じく Bold Italic にする。
+    config.font_rules = {
+      { italic = true, intensity = 'Bold', font = font { weight = 'Bold', style = 'Italic' } },
+    }
+  end
+end
+
+font_setups.monokomachi80 = monokomachi('MonoKomachi80')
+font_setups.monokomachi = monokomachi('MonoKomachi')
+
+-- MonoLisa r1 + BIZ UDGothic (Emacs の my-font-style 'monolisa と同じ組み合わせ)
+-- MonoLisa r1 と BIZ UDGothic には Nerd Font のアイコンがないので、
+-- Symbols Nerd Font Mono をフォールバックに入れる
+font_setups.monolisa = function()
+  config.font = wezterm.font_with_fallback {
+    { family = 'MonoLisa r1', weight = 'Regular' },
+    -- 1.25: Emacs の face-font-rescale-alist と同じ値 (字形の幅 12px x 1.25 ≒ 2 マス 16px)
+    { family = 'BIZ UDGothic', scale = 1.25 },
+    'Symbols Nerd Font Mono',
+    'Noto Color Emoji',
+  }
+
+  -- BIZ UDGothic にはイタリック体がないので、そのままだと WezTerm が斜体を合成する。
+  -- 合成した斜体の日本語は 1/4 の大きさで表示されることがある
+  -- (https://github.com/wezterm/wezterm/issues/8232)。
+  -- イタリックのときは、英数字だけ MonoLisa r1 Italic にして、日本語は直立のままにする。
+  local function italic_font(weight)
+    return wezterm.font_with_fallback {
+      { family = 'MonoLisa r1', weight = weight, style = 'Italic' },
+      { family = 'BIZ UDGothic', weight = weight, style = 'Normal', scale = 1.25 },
+      'Symbols Nerd Font Mono',
+      'Noto Color Emoji',
+    }
+  end
+
+  config.font_rules = {
+    { italic = true, intensity = 'Normal', font = italic_font('Regular') },
+    { italic = true, intensity = 'Half',   font = italic_font('Regular') },
+    { italic = true, intensity = 'Bold',   font = italic_font('Bold') },
+  }
+end
+
+-- UDEV Gothic NFLG (Nerd Font 入り)
+font_setups.udev = function()
+  config.font = wezterm.font_with_fallback {
+    {
+      family = 'UDEV Gothic NFLG',
+      weight = 'Regular',
+      stretch = "Normal",
+      style = "Normal",
+    },
+    'Noto Color Emoji',
+  }
+end
+
+font_setups[font_style]()
 
 config.font_size = 12.0
 
