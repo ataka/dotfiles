@@ -186,7 +186,8 @@ install-programming-ruby:
 
 .PHONY: install-programming-ruby-version
 install-programming-ruby-version:
-	rbenv install 4.0.1
+	rbenv install 4.0.6
+	rbenv install 3.4.1
 
 .PHONY: install-programming-ruby-gems
 install-programming-ruby-gems:
