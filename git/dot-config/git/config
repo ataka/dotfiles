@@ -11,8 +11,11 @@
     diffFilter = delta --color-only
 [pull]
 	rebase = true
+[include]
+    # https://github.com/catppuccin/delta
+    path = catppuccin.gitconfig
 [delta]
-    features = line-numbers
+    features = line-numbers catppuccin-frappe
     navigate = true
 [delta "magit-delta"]
     line-numbers = false
