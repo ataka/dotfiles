@@ -39,13 +39,13 @@ trust:
 	brew trust --cask nikitabobko/tap/aerospace
 	brew trust --cask y3owk1n/tap/neru
 	brew trust --formula FelixKratz/formulae/borders
-	brew trust --formula FelixKratz/formulae/sketchybar
+	brew trust --formula laishulu/homebrew/macism
 # 	brew trust --formula jandedobbeleer/oh-my-posh/oh-my-posh もう oh-my-posh はいいや
 	brew trust --formula lusingander/tap/serie
-	brew trust --formula olets/tap/zsh-abbr
-	brew trust --formula FelixHerrmann/tap/swift-package-list
-	brew trust --formula laishulu/homebrew/macism
+	brew trust --formula FelixKratz/formulae/sketchybar
 	brew trust --formula asmvik/formulae/skhd
+	brew trust --formula FelixHerrmann/tap/swift-package-list
+	brew trust --formula olets/tap/zsh-abbr
 	brew trust --tap abue-ammar/tinycast
 	brew tap abue-ammar/tinycast
 
