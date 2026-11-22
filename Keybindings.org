@@ -1,6 +1,16 @@
 #+startup: num
 
-順序: Control -> Option -> Shift -> Command -> Super -> Hyper
+順序: Function -> Control -> Option -> Shift -> Command -> Super -> Hyper -> Alt
+記号: 🌐       -> ⌃       -> ⌥      -> ⇧     -> ⌘       -> s     -> H     -> A
+
+Aliases
+
+- Command / L-Command / Gui / (Super)
+- Option  / L-Option  / Alt / Meta
+- Control / L-Control
+- Super   / R-Control
+- Hyper   / R-Option
+- Alt     / R-Command
 
 * Global Keybindings
 
