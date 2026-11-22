@@ -61,7 +61,7 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config option is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "O", "S", "T"]
 
 on-window-detected = [
   {
@@ -100,9 +100,24 @@ on-window-detected = [
     run = 'move-node-to-workspace 5'
   },
   {
+    if = 'test %{app-bundle-id} = com.microsoft.Outlook', # Microsoft Outlook
+    check-further-callbacks = true,
+    run = 'move-node-to-workspace O'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.microsoft.teams2', # Microsoft Teams
+    check-further-callbacks = true,
+    run = 'move-node-to-workspace T'
+  },
+  {
     if = 'test %{app-bundle-id} = com.stengo.DeskPad',
     check-further-callbacks = true,
     run = 'layout floating'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.tinyspeck.slackmacgap', # Slack
+    check-further-callbacks = true,
+    run = 'move-node-to-workspace S'
   },
   {
     if = 'test %{app-bundle-id} = us.zoom.xos',
@@ -147,6 +162,9 @@ outer.right =      10
 7 = 'secondary'
 8 = ['DeskPad Display', 'secondary']
 9 = ['DeskPad Display', 'secondary']
+O = 'secondary' # For Microsoft Outlook
+S = 'secondary' # For Slack
+T = 'secondary' # For Microsoft Teams
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -304,8 +322,20 @@ down = 'volume down'
 up = 'volume up'
 shift-down = ['volume set 0', 'mode main']
 
+s = 'mode space_navigation'
 h = 'mode horizontal'
 v = 'mode vertical'
+
+[mode.space_navigation.binding]
+esc = 'mode main'
+
+o = ['workspace O', 'mode main']
+s = ['workspace S', 'mode main']
+t = ['workspace T', 'mode main']
+
+shift-o = ['move-node-to-workspace O', 'mode main']
+shift-s = ['move-node-to-workspace S', 'mode main']
+shift-t = ['move-node-to-workspace T', 'mode main']
 
 [mode.horizontal.binding]
 esc = 'mode main'
