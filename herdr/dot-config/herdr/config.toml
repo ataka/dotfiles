@@ -9,33 +9,42 @@ onboarding = false
 # Built-in themes: catppuccin, terminal, tokyo-night, dracula, nord,
 #                  gruvbox, one-dark, solarized, kanagawa, rose-pine,
 #                  vesper
+# Base: Catppuccin Mocha. Overridden to Catppuccin Frappe by [theme.custom]
+# below, to match Starship and WezTerm.
 name = "catppuccin"
 
 # Follow host terminal light/dark appearance and switch Herdr UI themes.
 # Existing manual behavior is unchanged unless this is true.
-# auto_switch = false
+auto_switch = false
 # dark_name = "catppuccin"
 # light_name = "catppuccin-latte"
 
 # Override individual color tokens on top of the base theme.
 # Accepts: hex (#rrggbb), named colors, rgb(r,g,b), or panel_bg = "reset"
-# [theme.custom]
-# sidebar_bg = "#181825"
-# active_row_bg = "#1e1e2e"
-# selection_bg = "#313244"
-# panel_bg = "reset"
-# accent = "#f5c2e7"
-# red = "#ff6188"
-# green = "#a6e3a1"
-
-# Layer appearance-specific overrides on top when auto_switch is enabled.
-# [theme.custom.light]
-# panel_bg = "#eff1f5"
-# text = "#4c4f69"
 #
-# [theme.custom.dark]
-# panel_bg = "#1e1e2e"
-# text = "#cdd6f4"
+# Catppuccin Frappe. Tokens are mapped the same way as herdr's built-in
+# Catppuccin Mocha palette (src/app/state.rs: Palette::catppuccin),
+# except active_row_bg and surface_dim: WezTerm's background is Frappe base
+# (#303446), so tokens drawn on it must not be base, or they disappear.
+[theme.custom]
+accent        = "#8caaee" # blue
+panel_bg      = "#292c3c" # mantle
+active_row_bg = "#292c3c" # mantle (like built-in Latte, not base)
+selection_bg  = "#414559" # surface0
+surface0      = "#414559" # surface0
+surface1      = "#51576d" # surface1
+surface_dim   = "#414559" # surface0: separators (not base)
+overlay0      = "#737994" # overlay0
+overlay1      = "#838ba7" # overlay1
+text          = "#c6d0f5" # text
+subtext0      = "#a5adce" # subtext0
+mauve         = "#ca9ee6" # mauve
+green         = "#a6d189" # green
+yellow        = "#e5c890" # yellow
+red           = "#e78284" # red
+blue          = "#8caaee" # blue
+teal          = "#81c8be" # teal
+peach         = "#ef9f76" # peach
 
 [terminal]
 # Executable used for new interactive panes.
