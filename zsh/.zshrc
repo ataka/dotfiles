@@ -391,6 +391,8 @@ function git-preview-worktree-create() {
 export BREW=/opt/homebrew/bin/brew
 # 10 分間は AUTO UPDATE を無効にする
 export HOMEBREW_AUTO_UPDATE_SECS=600
+# brew install 時に ASK Mode を無効にする
+export HOMEBREW_NO_ASK=1
 
 #
 # Rbenv
