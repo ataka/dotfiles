@@ -8,3 +8,6 @@ herdr/dot-config/herdr/session.json
 herdr/dot-config/herdr/session-snapshots/
 herdr/dot-config/herdr/*.log
 herdr/dot-config/herdr/herdr.sock*
+
+# Machine local git config
+git/dot-config/git/config.local

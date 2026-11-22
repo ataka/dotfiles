@@ -18,3 +18,7 @@
     line-numbers = false
 [github]
     user = ataka
+[include]
+    # マシン固有の設定
+    # 上の設定を上書きできるよう、最後に読み込む。
+    path = config.local
