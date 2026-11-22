@@ -3,6 +3,11 @@
 # start: 2025-01-05 (Sun)
 # ==============================================================================
 
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+# Fallback value (if you omit the key): config-version = 1
+config-version = 2
+
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
@@ -51,6 +56,60 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = false
+
+# List of workspaces that should stay alive even when they contain no windows,
+# even when they are invisible.
+# This config option is only available since 'config-version = 2'
+# Fallback value (if you omit the key): persistent-workspaces = []
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7"]
+
+on-window-detected = [
+  {
+    if = 'test %{app-bundle-id} = com.apple.dt.Xcode',
+    check-further-callbacks = true,
+    run = 'layout floating'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.apple.iphonesimulator',
+    check-further-callbacks = true,
+    run = 'layout floating'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.apple.FaceTime',
+    check-further-callbacks = true,
+    run = 'layout floating'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.apple.Preview',
+    check-further-callbacks = true,
+    run = 'layout floating'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.electron.logseq',
+    check-further-callbacks = true,
+    run = 'move-node-to-workspace 2'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.elegate.WaveLink',
+    check-further-callbacks = true,
+    run = 'move-node-to-workspace 5'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.loupedeck.loupedeckApp',
+    check-further-callbacks = true,
+    run = 'move-node-to-workspace 5'
+  },
+  {
+    if = 'test %{app-bundle-id} = com.stengo.DeskPad',
+    check-further-callbacks = true,
+    run = 'layout floating'
+  },
+  {
+    if = 'test %{app-bundle-id} = us.zoom.xos',
+    check-further-callbacks = true,
+    run = 'layout floating'
+  },
+]
 
 # Possible values: (qwerty|dvorak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -325,39 +384,3 @@ shift-4 = 'move-node-to-workspace 4'
 shift-5 = 'move-node-to-workspace 5'
 shift-6 = 'move-node-to-workspace 6'
 shift-7 = 'move-node-to-workspace 7'
-
-[[on-window-detected]]
-  if.app-id = 'com.apple.dt.Xcode'
-  run = 'layout floating'
-
-[[on-window-detected]]
-  if.app-id = 'com.apple.iphonesimulator'
-  run = 'layout floating'
-
-[[on-window-detected]]
-  if.app-id = 'com.apple.FaceTime'
-  run = 'layout floating'
-
-[[on-window-detected]]
-  if.app-id = 'com.apple.Preview'
-  run = 'layout floating'
-
-[[on-window-detected]]
-  if.app-id = 'com.electron.logseq'
-  run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
-  if.app-id = 'com.elegate.WaveLink'
-  run = 'move-node-to-workspace 5'
-
-[[on-window-detected]]
-  if.app-id = 'com.loupedeck.loupedeckApp'
-  run = 'move-node-to-workspace 5'
-
-[[on-window-detected]]
-  if.app-id = 'com.stengo.DeskPad'
-  run = 'layout floating'
-
-[[on-window-detected]]
-  if.app-id = 'us.zoom.xos'
-  run = 'layout floating'
