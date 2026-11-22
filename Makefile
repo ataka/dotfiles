@@ -92,6 +92,7 @@ install-application:
 #	brew install --cask raycast
 	brew install --cask abue-ammar/tinycast/tinycast@beta
 	brew install --cask wezterm
+	brew install --cask xcodes
 	brew install --formula FelixKratz/formulae/borders
 #	brew install --formula jandedobbeleer/oh-my-posh/oh-my-posh # oh-my-posh はもう外す
 	brew install --formula lusingander/tap/serie
