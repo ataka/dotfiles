@@ -1,0 +1,19 @@
+# Opt + Shift + e -> 英数
+# Opt + Shift + t -> かな
+
+alt + shift - e : skhd -k "0x66"
+alt + shift - t : skhd -k "0x68"
+# alt + shift - e : macism com.apple.keylayout.ABC
+# alt + shift - n : macism jp.mad-p.inputmethod.MacTcode
+
+# Emacs: 英数 / かな を Emacs 内の tcode の
+
+0x66 [
+  "Emacs" : skhd -k "f17"
+  *       ~
+]
+
+0x68 [
+  "Emacs" : skhd -k "f18"
+  *       ~
+]
