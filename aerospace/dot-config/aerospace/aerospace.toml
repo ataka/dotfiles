@@ -215,7 +215,6 @@ cmd-alt-shift-j = 'move down'
 cmd-alt-shift-k = 'move up'
 cmd-alt-shift-l = 'move right'
 
-
 # See: https://nikitabobko.github.io/AeroSpace/commands#resize
 cmd-alt-shift-minus = 'resize smart -50'
 cmd-alt-shift-equal = 'resize smart +50'
@@ -255,6 +254,10 @@ cmd-alt-h = [] # Disable "hide others"
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 cmd-alt-shift-b = 'mode aerospace-specified'
 cmd-alt-shift-s = 'mode service'
+
+# Mouse settings
+alt-shift-m = 'move-mouse window-force-center'
+cmd-alt-shift-m = 'move-mouse monitor-force-center'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
