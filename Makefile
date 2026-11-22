@@ -44,6 +44,7 @@ trust:
 	brew trust --formula olets/tap/zsh-abbr
 	brew trust --formula FelixHerrmann/tap/swift-package-listn
 	brew trust --formula laishulu/homebrew/macism
+	brew trust --formula asmvik/formulae/skhd
 	brew trust --tap abue-ammar/tinycast
 	brew tap abue-ammar/tinycast
 
@@ -90,6 +91,7 @@ install-cui: install-bat
 	brew install --cask wezterm
 	brew install --formula FelixKratz/formulae/borders
 	brew install --formula FelixKratz/formulae/sketchybar
+	brew install --formula asmvik/formulae/skhd
 	brew install --formula jandedobbeleer/oh-my-posh/oh-my-posh
 	brew install --formula lusingander/tap/serie
 	brew install --formula olets/tap/zsh-abbr
