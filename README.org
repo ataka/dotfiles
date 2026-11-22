@@ -147,6 +147,10 @@ see README.org in =.emacs.d=
 
 ポータブルなグラフ描画ツール
 
+** Herdr
+
+AI フレンドリーな Multiplexer
+
 ** [[https://www.homerow.app/][HomeRow]]
 
 Clickable な要素にキーボードショートカットを用意するツール。
