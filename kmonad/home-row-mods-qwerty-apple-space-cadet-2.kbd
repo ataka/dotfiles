@@ -1,0 +1,88 @@
+;; KMonad Config file -- Home Row Mods on Internal Keyborad with Qwerty layout
+;; (with utility layer: hold Dvorak i / d, then e -> Eisu, t -> Kana)
+;; (with cursor layer: hold Dvorak ; / z, then h t n c -> arrows, a o e u -> modifiers)
+;; (utility + ; / z -> stay in cursor layer; leave with ; / z / esc)
+;;
+;; Masayuki Ataka <masayuki.ataka@gmail.com>
+
+(defcfg
+;;  input (iokit-name)
+  input  (iokit-name "Apple Internal Keyboard / Trackpad")
+  output (kext)
+  fallthrough true
+)
+
+(defsrc
+  esc
+                             - =
+          q w e r t  y u i o p [ ]
+ capslock a s d f g  h j k l ; '
+          z x c v b  n m , . /
+)
+
+;; met -> command
+;; alt -> option
+;; sft -> shift
+;; ctl -> control
+
+;; hyp -> hyper
+;; sup -> super
+
+(defalias
+  met_' (tap-hold-next-release 200 ' rmet)
+  hyp_, (tap-hold-next-release 200 , ralt)
+  sup_. (tap-hold-next-release 200 . rctl)
+  alt_p (tap-hold-next-release 200 p lalt)
+  ctl_y (tap-hold-next-release 200 y lctl)
+
+  ctl_f (tap-hold-next-release 200 f lctl)
+  alt_g (tap-hold-next-release 200 g lalt)
+  sup_c (tap-hold-next-release 200 c rctl)
+  hyp_r (tap-hold-next-release 200 r ralt)
+  met_l (tap-hold-next-release 200 l rmet)
+
+  met_a (tap-hold-next-release 200 a lmet)
+  sft_o (tap-hold-next-release 200 o lsft)
+  alt_e (tap-hold-next-release 200 e lalt)
+  ctl_u (tap-hold-next-release 200 u lctl)
+
+  ctl_h (tap-hold-next-release 200 h lctl)
+  alt_t (tap-hold-next-release 200 t lalt)
+  sft_n (tap-hold-next-release 200 n lsft)
+  met_s (tap-hold-next-release 200 s lmet)
+
+  ;; utility layer (hold Dvorak i / d)
+  uti_i (tap-hold-next-release 200 i (layer-toggle utility))
+  uti_d (tap-hold-next-release 200 d (layer-toggle utility))
+
+  ;; cursor layer (hold Dvorak ; / z)
+  cur_; (tap-hold-next-release 200 ; (layer-toggle cursor))
+  cur_z (tap-hold-next-release 200 z (layer-toggle cursor))
+  cur_add (layer-add cursor)
+  cur_rem (layer-rem cursor)
+)
+
+(deflayer homerowmods
+  esc
+                                                                            [ ]
+       @met_' @hyp_, @sup_. @alt_p @ctl_y  @ctl_f @alt_g @sup_c @hyp_r @met_l / =
+  lctl @met_a @sft_o @alt_e @ctl_u @uti_i  @uti_d @ctl_h @alt_t @sft_n @met_s -
+       @cur_;      q      j      k      x       b      m      w      v @cur_z
+)
+
+;; lang1 -> かな (Kana), lang2 -> 英数 (Eisu)
+(deflayer utility
+  _
+                                                                              _ _
+       _      _      _      _      _       _      _      _      _      _      _ _
+  _    _      _      lang2  _      _       _      _      lang1  _      _      _
+    @cur_add  _      _      _      _       _      _      _      _   @cur_add
+)
+
+(deflayer cursor
+  @cur_rem
+                                                                              _ _
+       _      _      _      _      _       _      _      up     _      _      _ _
+  _    lmet   lsft   lalt   lctl   _       _      left   down   right  _      _
+    @cur_rem  _      _      _      _       _      _      _      _   @cur_rem
+)
