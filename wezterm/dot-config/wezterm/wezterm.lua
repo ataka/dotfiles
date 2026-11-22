@@ -214,7 +214,7 @@ config.key_tables = require("keybinds").key_tables
 config.disable_default_key_bindings = true
 
 -- Leaderキーを設定する
-config.leader = { key = "q", mods = "CTRL", timeout_milliseconds = 2000 }
+config.leader = { key = "t", mods = "CTRL", timeout_milliseconds = 2000 }
 
 -- Kitty キーボードプロトコルを有効にする
 -- アプリが要求したときに Ctrl+2 などを区別して送れるようにする (herdr の prefix+ctrl+2 など)

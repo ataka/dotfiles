@@ -125,6 +125,8 @@ return {
     -- Copy Mode
     { key = '[', mods = 'LEADER', action = act.ActivateCopyMode },
     { key = ']', mods = 'LEADER', action = act.PasteFrom 'Clipboard' },
+    -- LEADER (Ctrl-t) をもう一度押したら Ctrl-t そのものを送る (zsh の fzf, Emacs の transpose-chars など)
+    { key = 't', mods = 'LEADER|CTRL', action = act.SendKey { key = 't', mods = 'CTRL' } },
     -- オリジナル設定
 --    { key = 'Enter', mods = 'ALT', action = act.ToggleFullScreen },
     { key = '!', mods = 'CTRL', action = act.ActivateTab(0) },
