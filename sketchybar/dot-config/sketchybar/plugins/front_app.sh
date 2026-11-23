@@ -9,7 +9,9 @@ source "$CONFIG_DIR/helpers/displays.sh"
 
 args=()
 if [ "$SENDER" = "front_app_switched" ]; then
-  args=(label="$INFO" icon="$("$CONFIG_DIR/plugins/icon_map.sh" "$INFO")")
+  # icon_map.sh (v3) は末尾に空白を付けて返すので取り除く
+  icon="$("$CONFIG_DIR/plugins/icon_map.sh" "$INFO")"
+  args=(label="$INFO" icon="${icon% }")
 fi
 
 sketchybar --set front_app         $(display_args wide)    "${args[@]}" \

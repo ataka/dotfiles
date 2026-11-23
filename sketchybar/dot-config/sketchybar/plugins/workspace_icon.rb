@@ -11,7 +11,7 @@ icon_map = "#{config_dir}/plugins/icon_map.sh"
 icons = apps.each_line
             .uniq
             .map { |app| `#{icon_map} #{app.chomp.shellescape}` }
-            .map(&:chomp)
+            .map(&:strip) # icon_map.sh (v3) は末尾に空白と改行を付けて返す
 
 if icons.empty?
   puts '--'
