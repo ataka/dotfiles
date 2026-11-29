@@ -2,6 +2,7 @@
 
 # ~/ に置く設定ファイル
 stow $argv --target ~ screen tmux zsh
+stow $argv --dotfiles --target ~ hammerspoon
 
 # ~/.config に置く設定ファイル
 stow $argv --dotfiles --target ~ aerospace atuin bat git jankyborders karabiner nushell sketchybar starship wezterm zsh-abbr
