@@ -6,7 +6,8 @@
 ;;  on its home row, and the other hand operates)
 ;; (with cursor layer: hold Dvorak ; / z, then h t n c / o e u . -> arrows)
 ;; (with mouse layer: hold Dvorak j / w, then h t n c / o e u . -> move,
-;;  spc / ret -> left / right click, k / m -> fast, q / v -> slow)
+;;  spc / ret -> left / right click, k / m -> fast, q / v -> slow,
+;;  6 7 8 9 / 2 3 4 5 -> scroll left / down / up / right)
 ;; (with scroll layer: hold Dvorak q / v, then h t n c / o e u . -> scroll,
 ;;  top row -> home / pgup / pgdn / end, spc / ret -> clicks,
 ;;  k / m -> fast, ; / z -> slow)
@@ -67,7 +68,7 @@
 
 (defsrc
   esc
-            2              9 - =
+            2 3 4 5  6 7 8 9 - =
           q w e r t  y u i o p [ ]
  caps     a s d f g  h j k l ; ' ret
           z x c v b  n m , . /
@@ -212,7 +213,7 @@
 ;; 最初に定義した層が起動時のベース層になる
 (deflayer homerowmods
   esc
-              @h_s_2                                            @h_s_9      [ ]
+              @h_s_2 3      4      5       6      7      8      @h_s_9      [ ]
        @met_' @hyp_, @sup_. @met_p @ctl_y  @ctl_f @met_g @sup_c @hyp_r @met_l / =
   lctl @met_a @sft_o @alt_e @ctl_u @uti_i  @uti_d @ctl_h @alt_t @sft_n @met_s -      ret
        @cur_; @scr_q @mou_j      k      x       b      m @mou_w @scr_v @cur_z
@@ -223,7 +224,7 @@
 ;; 下段: トリガーと同じ側の層で固定する (左手のトリガーは *_l = 右手で操作、右手のトリガーは *_r = 左手で操作)
 (deflayer utility
   _
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      esc    _      _       _      _      _      _      _      _ _
   _    _      _      eisu   _      _       _      _      kana   _      _      _      _
        @lk_cur_l @lk_scr_l @lk_mou_l _ _   _      _  @lk_mou_r @lk_scr_r @lk_cur_r
@@ -235,7 +236,7 @@
 ;; ; で入る: 左手 a o e u = 修飾キー、右手 c / h t n = 矢印
 (deflayer cursor_l
   @rem
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      up     _      _      _ _
   _    lmet   lsft   lalt   lctl   _       _      left   down   right  _      _      _
        @rem   _      _      _      _       _      _      _      _      _
@@ -245,7 +246,7 @@
 ;; z で入る: 右手 h t n s = 修飾キー、左手 . / o e u = 矢印
 (deflayer cursor_r
   @rem
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      up     _      _       _      _      _      _      _      _ _
   _    _      left   down   right  _       _      lctl   lalt   lsft   lmet   _      _
        _      _      _      _      _       _      _      _      _      @rem
@@ -253,14 +254,17 @@
 )
 
 ;; ---- mouse ----
-;; ZMK の mouse_layer と同じ移動キーの配置 (スクロールと数字段は省略)。
+;; ZMK の mouse_layer と同じ移動キーの配置。
+;; 数字段は、ドラッグ中に層を切り替えずに使える簡易スクロール (vi と同じ ← ↓ ↑ → の順。あえて左右の鏡像にしていない)。
+;; movemouse-speed はスクロールには効かないので、簡易スクロールの速さは変わらない。
 ;; 速度の切り替えはトリガーの両隣。よく使う高速を人差し指 (k / m)、低速を薬指 (q / v) に置く
 
 ;; j で入る: 左手 a o e u = 修飾キー、k / q = 高速 / 低速、
-;;           右手 c / h t n = 移動、g r / m v = 斜め (↖ ↗ / ↙ ↘)
+;;           右手 c / h t n = 移動、g r / m v = 斜め (↖ ↗ / ↙ ↘)、
+;;           6 7 8 9 = スクロール (← ↓ ↑ →)
 (deflayer mouse_l
   @rem
-              _                                                 _             _ _
+              _      _      _      _       @sc←   @sc↓   @sc↑   @sc→             _ _
        _      _      _      _      _       _      @ms↖   @ms↑   @ms↗   _      _ _
   _    lmet   lsft   lalt   lctl   _       _      @ms←   @ms↓   @ms→   _      _      mrgt
        _      @mslw  @rem   @mfst  _       _      @ms↙   _      @ms↘   _
@@ -268,10 +272,11 @@
 )
 
 ;; w で入る: 右手 h t n s = 修飾キー、m / v = 高速 / 低速、
-;;           左手 . / o e u = 移動、, p / q k = 斜め (↖ ↗ / ↙ ↘)
+;;           左手 . / o e u = 移動、, p / q k = 斜め (↖ ↗ / ↙ ↘)、
+;;           2 3 4 5 = スクロール (← ↓ ↑ →)
 (deflayer mouse_r
   @rem
-              _                                                 _             _ _
+              @sc←   @sc↓   @sc↑   @sc→    _      _      _      _             _ _
        _      @ms↖   @ms↑   @ms↗   _       _      _      _      _      _      _ _
   _    _      @ms←   @ms↓   @ms→   _       _      lctl   lalt   lsft   lmet   _      mrgt
        _      @ms↙   _      @ms↘   _       _      @mfst  @rem   @mslw  _
@@ -287,7 +292,7 @@
 ;;           右手 c / h t n = スクロール、f g c r l = home pgup ↑ pgdn end
 (deflayer scroll_l
   @rem
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       home   pgup   @sc↑   pgdn   end    _ _
   _    lmet   lsft   lalt   lctl   _       _      @sc←   @sc↓   @sc→   _      _      mrgt
        @sslw_l @rem  _      @sfst_l _      _      _      _      _      _
@@ -298,7 +303,7 @@
 ;;           左手 . / o e u = スクロール、' , . p y = end pgdn ↑ pgup home
 (deflayer scroll_r
   @rem
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        end    pgdn   @sc↑   pgup   home    _      _      _      _      _      _ _
   _    _      @sc←   @sc↓   @sc→   _       _      lctl   lalt   lsft   lmet   _      mrgt
        _      _      _      _      _       _      @sfst_r _   @rem   @sslw_r
@@ -309,7 +314,7 @@
 
 (deflayer scroll_l_fast
   _
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      @scf↑  _      _      _ _
   _    _      _      _      _       _      _      @scf←  @scf↓  @scf→  _      _      _
        _      _      _      _      _       _      _      _      _      _
@@ -318,7 +323,7 @@
 
 (deflayer scroll_l_slow
   _
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      @scs↑  _      _      _ _
   _    _      _      _      _       _      _      @scs←  @scs↓  @scs→  _      _      _
        _      _      _      _      _       _      _      _      _      _
@@ -327,7 +332,7 @@
 
 (deflayer scroll_r_fast
   _
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      @scf↑  _      _       _      _      _      _      _      _ _
   _    _      @scf←  @scf↓  @scf→  _       _      _      _      _      _      _      _
        _      _      _      _      _       _      _      _      _      _
@@ -336,7 +341,7 @@
 
 (deflayer scroll_r_slow
   _
-              _                                                 _             _ _
+              _      _      _      _       _      _      _      _             _ _
        _      _      @scs↑  _      _       _      _      _      _      _      _ _
   _    _      @scs←  @scs↓  @scs→  _       _      _      _      _      _      _      _
        _      _      _      _      _       _      _      _      _      _
