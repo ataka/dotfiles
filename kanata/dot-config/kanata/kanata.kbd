@@ -8,7 +8,8 @@
 ;; (with mouse layer: hold Dvorak j / w, then h t n c / o e u . -> move,
 ;;  spc / ret -> left / right click, k / m -> fast, q / v -> slow)
 ;; (with scroll layer: hold Dvorak q / v, then h t n c / o e u . -> scroll,
-;;  top row -> home / pgup / pgdn / end, spc / ret -> clicks, ; j / z w -> fast / slow)
+;;  top row -> home / pgup / pgdn / end, spc / ret -> clicks,
+;;  k / m -> fast, ; / z -> slow)
 ;; (utility + trigger -> stay in the same layer as holding the trigger;
 ;;  leave with esc or the same trigger)
 ;;
@@ -279,27 +280,28 @@
 
 ;; ---- scroll ----
 ;; ZMK の scroll_layer と同じスクロール配置に、上段のページ移動キーを足したもの。
-;; 上段は左右で鏡像 (人差し指側が home)
+;; 上段は左右で鏡像 (人差し指側が home)。
+;; 速度の切り替えは、よく使う高速を人差し指 (k / m)、低速を小指 (; / z) に置く
 
-;; q で入る: 左手 a o e u = 修飾キー、; / j = 高速 / 低速、
+;; q で入る: 左手 a o e u = 修飾キー、k / ; = 高速 / 低速、
 ;;           右手 c / h t n = スクロール、f g c r l = home pgup ↑ pgdn end
 (deflayer scroll_l
   @rem
               _                                                 _             _ _
        _      _      _      _      _       home   pgup   @sc↑   pgdn   end    _ _
   _    lmet   lsft   lalt   lctl   _       _      @sc←   @sc↓   @sc→   _      _      mrgt
-       @sfst_l @rem  @sslw_l _     _       _      _      _      _      _
+       @sslw_l @rem  _      @sfst_l _      _      _      _      _      _
                                _ mlft _
 )
 
-;; v で入る: 右手 h t n s = 修飾キー、z / w = 高速 / 低速、
+;; v で入る: 右手 h t n s = 修飾キー、m / z = 高速 / 低速、
 ;;           左手 . / o e u = スクロール、' , . p y = end pgdn ↑ pgup home
 (deflayer scroll_r
   @rem
               _                                                 _             _ _
        end    pgdn   @sc↑   pgup   home    _      _      _      _      _      _ _
   _    _      @sc←   @sc↓   @sc→   _       _      lctl   lalt   lsft   lmet   _      mrgt
-       _      _      _      _      _       _      _   @sslw_r @rem  @sfst_r
+       _      _      _      _      _       _      @sfst_r _   @rem   @sslw_r
                                _ mlft _
 )
 
