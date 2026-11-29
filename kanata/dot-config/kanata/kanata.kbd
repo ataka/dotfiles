@@ -92,14 +92,14 @@
   ;; 200ms だと D(hold)-e(tap) が間に合わず "de" になるので短くする
   lt 150
 
-  ;; マウス移動: 20ms ごとに 2px から始めて、300ms で 12px (= 600px/s) まで加速する。
-  ;; ZMK の ZMK_POINTING_DEFAULT_MOVE_VAL 600 と、既定の time-to-max-speed-ms 300 に合わせた値。
+  ;; マウス移動: 19ms ごとに 2px から始めて、300ms で 16px (= 約 842px/s) まで加速する。
+  ;; ZMK の ZMK_POINTING_DEFAULT_MOVE_VAL 840 と、既定の time-to-max-speed-ms 300 に近づけた値。
   ;; movemouse-speed は 1 回分の px を四捨五入するので、1/4 倍がちょうど割り切れるように
-  ;; mmax を 4 の倍数にしている (10ms / 6px だと 1/4 倍が 2px に丸められ、約 1/3 倍になる)
-  mi 20
+  ;; mmax を 4 の倍数にして、速さは間隔のほうで合わせる
+  mi 19
   ma 300
   mmin 2
-  mmax 12
+  mmax 16
 
   ;; スクロール: 50ms ごとに 1 行 (= 1 秒に 20 行)。ZMK の ZMK_POINTING_DEFAULT_SCRL_VAL 20 に近づけた値。
   ;; macOS 版の kanata は distance を「行数」としてそのまま使うので、ドキュメント例の 120 は大きすぎる
