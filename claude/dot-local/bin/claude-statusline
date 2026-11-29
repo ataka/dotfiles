@@ -1,0 +1,21 @@
+#!/bin/sh
+# Claude Code の statusLine 用ラッパー。
+# stdin で受け取るセッション JSON の current_dir に移動してから starship prompt を出力する。
+#
+# ~/.claude/settings.json:
+#   "statusLine": { "type": "command", "command": "~/.local/bin/claude-statusline" }
+
+input=$(cat)
+
+dir=$(printf '%s' "$input" | jq -r '.workspace.current_dir // .cwd // empty')
+[ -n "$dir" ] && cd "$dir" 2>/dev/null
+
+# statusLine 専用の設定があればそちらを使う。
+statusline_config="${XDG_CONFIG_HOME:-$HOME/.config}/starship/statusline.toml"
+if [ -f "$statusline_config" ]; then
+    STARSHIP_CONFIG="$statusline_config" STARSHIP_SHELL= starship prompt
+else
+    # 普段のプロンプト設定を流用する。
+    # 先頭の空行 (add_newline) と、最終行の入力記号 (character) を取り除く。
+    STARSHIP_SHELL= starship prompt | sed '/^[[:space:]]*$/d' | sed '$d'
+fi
