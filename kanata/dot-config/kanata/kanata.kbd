@@ -6,7 +6,7 @@
 ;;  on its home row, and the other hand operates)
 ;; (with cursor layer: hold Dvorak ; / z, then h t n c / o e u . -> arrows)
 ;; (with mouse layer: hold Dvorak j / w, then h t n c / o e u . -> move,
-;;  spc / ret -> left / right click, q k / v m -> fast / slow)
+;;  spc / ret -> left / right click, k / m -> fast, q / v -> slow)
 ;; (with scroll layer: hold Dvorak q / v, then h t n c / o e u . -> scroll,
 ;;  top row -> home / pgup / pgdn / end, spc / ret -> clicks, ; j / z w -> fast / slow)
 ;; (utility + trigger -> stay in the same layer as holding the trigger;
@@ -253,27 +253,27 @@
 
 ;; ---- mouse ----
 ;; ZMK の mouse_layer と同じ移動キーの配置 (スクロールと数字段は省略)。
-;; 速度の切り替えはトリガーの両隣 (q / k、v / m)
+;; 速度の切り替えはトリガーの両隣。よく使う高速を人差し指 (k / m)、低速を薬指 (q / v) に置く
 
-;; j で入る: 左手 a o e u = 修飾キー、q / k = 高速 / 低速、
+;; j で入る: 左手 a o e u = 修飾キー、k / q = 高速 / 低速、
 ;;           右手 c / h t n = 移動、g r / m v = 斜め (↖ ↗ / ↙ ↘)
 (deflayer mouse_l
   @rem
               _                                                 _             _ _
        _      _      _      _      _       _      @ms↖   @ms↑   @ms↗   _      _ _
   _    lmet   lsft   lalt   lctl   _       _      @ms←   @ms↓   @ms→   _      _      mrgt
-       _      @mfst  @rem   @mslw  _       _      @ms↙   _      @ms↘   _
+       _      @mslw  @rem   @mfst  _       _      @ms↙   _      @ms↘   _
                                _ mlft _
 )
 
-;; w で入る: 右手 h t n s = 修飾キー、v / m = 高速 / 低速、
+;; w で入る: 右手 h t n s = 修飾キー、m / v = 高速 / 低速、
 ;;           左手 . / o e u = 移動、, p / q k = 斜め (↖ ↗ / ↙ ↘)
 (deflayer mouse_r
   @rem
               _                                                 _             _ _
        _      @ms↖   @ms↑   @ms↗   _       _      _      _      _      _      _ _
   _    _      @ms←   @ms↓   @ms→   _       _      lctl   lalt   lsft   lmet   _      mrgt
-       _      @ms↙   _      @ms↘   _       _      @mslw  @rem   @mfst  _
+       _      @ms↙   _      @ms↘   _       _      @mfst  @rem   @mslw  _
                                _ mlft _
 )
 
