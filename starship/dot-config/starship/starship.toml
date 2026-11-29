@@ -123,7 +123,6 @@ read_only_style = "fg:fg_directory bg:bg_directory"
   "/feature-" = "/󰯺 "
   "/Mobile Documents" = "/ "
   "/iCloud~com~apple~Playgrounds" = "/ /"
-  "Projects/kubell/" = " /"
 
 [git_branch]
 format = '[ $symbol$branch(:$remote_branch) ]($style)'
