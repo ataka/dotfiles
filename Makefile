@@ -86,6 +86,7 @@ install-application:
 	brew install --cask nikitabobko/tap/aerospace
 	brew install --cask fontforge
 	brew install --cask ghostty
+	brew install --cask hammerspoon
 	brew install --cask keycastr
 #	brew install --cask mouseless@preview
 	brew install --cask y3owk1n/tap/neru
