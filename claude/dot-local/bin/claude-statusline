@@ -10,12 +10,8 @@ input=$(cat)
 dir=$(printf '%s' "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 [ -n "$dir" ] && cd "$dir" 2>/dev/null
 
-# statusLine 専用の設定があればそちらを使う。
-statusline_config="${XDG_CONFIG_HOME:-$HOME/.config}/starship/statusline.toml"
-if [ -f "$statusline_config" ]; then
-    STARSHIP_CONFIG="$statusline_config" STARSHIP_SHELL= starship prompt
-else
-    # 普段のプロンプト設定を流用する。
-    # 先頭の空行 (add_newline) と、最終行の入力記号 (character) を取り除く。
-    STARSHIP_SHELL= starship prompt | sed '/^[[:space:]]*$/d' | sed '$d'
-fi
+# starship.toml の [profiles] にある statusline を使う。
+# 先頭の空行 (add_newline) は取り除く。
+STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml"
+export STARSHIP_CONFIG
+STARSHIP_SHELL= starship prompt --profile statusline | sed 1d

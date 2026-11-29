@@ -35,6 +35,31 @@ continuation_prompt = '❯ ❯ '
 
 palette = "catppuccin_frappe"
 
+# Claude Code の statusLine 用の format。
+# ~/.local/bin/claude-statusline が starship prompt --profile statusline で読み込む。
+# 上の format から、statusLine で意味のないモジュールを外したもの。
+#   - $shell: statusLine ではシェルを特定できない
+#   - $fill: statusLine での幅が分からない
+#   - $lua, $ruby, $swift: 毎回のバージョン検出が重い
+#   - $cmd_duration, $status: 直前のコマンドの情報
+#   - $time: 会話の更新時にしか描き直されない
+#   - $line_break, $character: 入力行用
+[profiles]
+statusline = """
+[](fg:bg_os)\
+$os\
+[](fg:bg_os bg:bg_directory)\
+$directory\
+[](fg:bg_directory bg:bg_git)\
+$git_branch\
+$git_commit\
+[](fg:bg_git bg:bg_git_2)\
+$git_state\
+$git_metrics\
+$git_status\
+[](fg:bg_git_2)\
+"""
+
 [fill]
 symbol = " "
 
