@@ -11,5 +11,8 @@ stow $argv --dotfiles --target ~ kanata
 stow $argv --dotfiles --target ~ skhd
 stow $argv --dotfiles --target ~ neru
 
+# ~/.claude と ~/.local に置く設定ファイル
+stow $argv --dotfiles --no-folding --target ~ claude
+
 # ~/Library/Developer/Xcode に置く設定ファイル
 # stow $argv --target ~/Library/Developer/Xcode Xcode
