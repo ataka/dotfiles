@@ -30,14 +30,6 @@ $git_status\
 
 palette = "catppuccin_frappe"
 
-[palettes.wang]
-bg_os = '#7DF9AA'
-fg_os = '#090c0c'
-bg_directory = '#3B76F0'
-fg_directory = '#E4E4E4'
-bg_git = '#FCF392'
-fg_git = '#1C3A5E'
-
 [fill]
 symbol = " "
 
