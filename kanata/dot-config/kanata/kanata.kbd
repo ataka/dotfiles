@@ -1,6 +1,6 @@
 ;; kanata Config file -- Home Row Mods on Internal Keyborad with Qwerty layout
 ;; (ported from kmonad/home-row-mods-qwerty-apple-space-cadet-2.kbd)
-;; (with utility layer: hold Dvorak i / d, then e -> Eisu, t -> Kana, . -> Esc)
+;; (with utility layer: hold Dvorak i / d, then e -> Eisu, t -> Kana, . -> Esc, d -> plain Dvorak (leave with esc, esc esc -> Esc))
 ;; (left / right command: tap -> Eisu / Kana, hold -> command)
 ;; (cursor / mouse / scroll layers: the hand holding the trigger gets modifiers
 ;;  on its home row, and the other hand operates)
@@ -181,6 +181,11 @@
   lk_grk (layer-switch greek)
   ;; 固定の解除 (esc と、各層のトリガーの位置)
   rem (layer-switch homerowmods)
+  ;; 素の Dvorak (ホーム・ロウ・モッドもレイヤー・キーも無い) に切り替える。esc で戻る
+  lk_dvo (layer-switch dvorak)
+  ;; dvorak 層の esc: 1 回で homerowmods に戻る、200ms 以内に 2 回で Esc を送る。
+  ;; 1 回押しは 2 回目を待つので、戻るのが 200ms 遅れる
+  dvo_esc (tap-dance 200 (@rem esc))
 
   ms↑ (movemouse-accel-up    $mi $ma $mmin $mmax)
   ms↓ (movemouse-accel-down  $mi $ma $mmin $mmax)
@@ -260,15 +265,27 @@
                         @met_eis spc @met_kan
 )
 
-;; kana -> かな (Lang1), eisu -> 英数 (Lang2), . -> esc
+;; kana -> かな (Lang1), eisu -> 英数 (Lang2), . -> esc, d -> 素の Dvorak 層
 ;; 下段: ホールドで入るのと同じ層で固定する (左手のトリガーは *_r = 右手で操作、右手のトリガーは *_l = 左手で操作)
 (deflayer utility
   _
               _      _      _      _       _      _      _      _             _ _
        _      _      esc    _      _       _      _      _      _      _      _ _
-  _    _      _      eisu   _      _       _      _      kana   _      _      _      _
+  _    _      _      eisu   _      _       @lk_dvo _     kana   _      _      _      _
        _ @lk_scr_r @lk_mou_r @lk_cur_r @lk_grk   @lk_grk @lk_cur_l @lk_mou_l @lk_scr_l _ _
                                _ _ _
+)
+
+;; 素の Dvorak: tap-hold を使わず、すべてのキーをそのまま出す。
+;; delegate-to-first-layer のため `_` は homerowmods に委譲されてしまうので、全キーを明示する。
+;; esc は 1 回で homerowmods に戻り、2 回連続で Esc を送る
+(deflayer dvorak
+  @dvo_esc
+              2      3      4      5       6      7      8      9             [ ]
+       '      ,      .      p      y       f      g      c      r      l      / =
+  lctl a      o      e      u      i       d      h      t      n      s      -      ret
+       ;      q      j      k      x       b      m      w      v      z      rsft
+                            lmet spc rmet
 )
 
 ;; ---- cursor ----
