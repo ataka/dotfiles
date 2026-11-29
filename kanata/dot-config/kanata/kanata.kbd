@@ -11,8 +11,9 @@
 ;; (with scroll layer: hold Dvorak q / v, then h t n c / o e u . -> scroll,
 ;;  top row -> home / pgup / pgdn / end, spc / ret -> clicks,
 ;;  k / m -> fast, ; / z -> slow)
+;; (with greek layer: hold Dvorak x / b, then letters -> Greek letters via Hammerspoon)
 ;; (utility + trigger -> stay in the same layer as holding the trigger;
-;;  leave with esc or the same trigger)
+;;  leave with esc or the same trigger; greek: esc only)
 ;;
 ;; Masayuki Ataka <masayuki.ataka@gmail.com>
 
@@ -71,7 +72,7 @@
             2 3 4 5  6 7 8 9 - =
           q w e r t  y u i o p [ ]
  caps     a s d f g  h j k l ; ' ret
-          z x c v b  n m , . /
+          z x c v b  n m , . / rsft
              lmet spc rmet
 )
 
@@ -164,6 +165,10 @@
   scr_q (tap-hold $tr $lt q (layer-while-held scroll_l))
   scr_v (tap-hold $tr $lt v (layer-while-held scroll_r))
 
+  ;; greek は左右どちらのトリガーでも同じ層に入る
+  grk_x (tap-hold $tr $lt x (layer-while-held greek))
+  grk_b (tap-hold $tr $lt b (layer-while-held greek))
+
   ;; utility + トリガーで固定する。
   ;; トリガーと同じ側の層 (左手のトリガーなら *_l = 右手で操作) に固定し、同じキーで解除できるようにする。
   ;; kanata には layer-add / layer-rem が無いので、ベース層の切り替えで代用する
@@ -173,6 +178,7 @@
   lk_mou_r (layer-switch mouse_r)
   lk_scr_l (layer-switch scroll_l)
   lk_scr_r (layer-switch scroll_r)
+  lk_grk (layer-switch greek)
   ;; 固定の解除 (esc と、各層のトリガーの位置)
   rem (layer-switch homerowmods)
 
@@ -210,6 +216,38 @@
   sslw_l (layer-while-held scroll_l_slow)
   sfst_r (layer-while-held scroll_r_fast)
   sslw_r (layer-while-held scroll_r_slow)
+
+  ;; ギリシャ文字: 左右の Command と Control、右 Shift、左 Option + 英字を送り、Hammerspoon がギリシャ文字に変える。
+  ;; ZMK の greek 層と同じ組み合わせ。人間には打てないので、アプリのショートカットとぶつからない。
+  ;; 左右の Command は先頭と末尾に離して書く。kanata は書いた順に押し、書いた順に離すので、
+  ;; 隣に書くと一瞬だけ左右の Command だけになり、ChatGPT アプリの Appshots (両方の Command) が働く。
+  ;; o / n はホールドで左 Shift (大文字)
+  gr_p M-C-RC-RS-A-RM-p
+  gr_y M-C-RC-RS-A-RM-y
+  gr_f M-C-RC-RS-A-RM-f
+  gr_g M-C-RC-RS-A-RM-g
+  gr_c M-C-RC-RS-A-RM-c
+  gr_r M-C-RC-RS-A-RM-r
+  gr_l M-C-RC-RS-A-RM-l
+  gr_a M-C-RC-RS-A-RM-a
+  gr_o (tap-hold $tr $ht M-C-RC-RS-A-RM-o lsft)
+  gr_e M-C-RC-RS-A-RM-e
+  gr_u M-C-RC-RS-A-RM-u
+  gr_i M-C-RC-RS-A-RM-i
+  gr_d M-C-RC-RS-A-RM-d
+  gr_h M-C-RC-RS-A-RM-h
+  gr_t M-C-RC-RS-A-RM-t
+  gr_n (tap-hold $tr $ht M-C-RC-RS-A-RM-n lsft)
+  gr_s M-C-RC-RS-A-RM-s
+  gr_q M-C-RC-RS-A-RM-q
+  gr_j M-C-RC-RS-A-RM-j
+  gr_k M-C-RC-RS-A-RM-k
+  gr_x M-C-RC-RS-A-RM-x
+  gr_b M-C-RC-RS-A-RM-b
+  gr_m M-C-RC-RS-A-RM-m
+  gr_w M-C-RC-RS-A-RM-w
+  gr_v M-C-RC-RS-A-RM-v
+  gr_z M-C-RC-RS-A-RM-z
 )
 
 ;; 最初に定義した層が起動時のベース層になる
@@ -218,7 +256,7 @@
               @h_s_2 3      4      5       6      7      8      @h_s_9      [ ]
        @m_a_' @hyp_, @sup_. @met_p @ctl_y  @ctl_f @met_g @sup_c @hyp_r @m_a_l / =
   lctl @met_a @sft_o @alt_e @ctl_u @uti_i  @uti_d @ctl_h @alt_t @sft_n @met_s -      ret
-            ; @scr_q @mou_j @cur_k      x       b @cur_m @mou_w @scr_v      z
+            ; @scr_q @mou_j @cur_k @grk_x  @grk_b @cur_m @mou_w @scr_v      z rsft
                         @met_eis spc @met_kan
 )
 
@@ -229,7 +267,7 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      esc    _      _       _      _      _      _      _      _ _
   _    _      _      eisu   _      _       _      _      kana   _      _      _      _
-       _ @lk_scr_l @lk_mou_l @lk_cur_l _   _  @lk_cur_r @lk_mou_r @lk_scr_r _
+       _ @lk_scr_l @lk_mou_l @lk_cur_l @lk_grk   @lk_grk @lk_cur_r @lk_mou_r @lk_scr_r _ _
                                _ _ _
 )
 
@@ -243,7 +281,7 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      up     _      _      _ _
   _    lmet   lsft   lalt   lctl   _       _      left   down   right  _      _      _
-       _      lctl   lsft   @rem   _       _      _      _      _      _
+       _      lctl   lsft   @rem   _       _      _      _      _      _ _
                                _ _ _
 )
 
@@ -253,7 +291,7 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      up     _      _       _      _      _      _      _      _ _
   _    _      left   down   right  _       _      lctl   lalt   lsft   lmet   _      _
-       _      _      _      _      _       _      @rem   lsft   lctl   _
+       _      _      _      _      _       _      @rem   lsft   lctl   _ _
                                _ _ _
 )
 
@@ -271,7 +309,7 @@
               _      _      _      _       @sc←   @sc↓   @sc↑   @sc→             _ _
        _      _      _      _      _       _      @ms↖   @ms↑   @ms↗   _      _ _
   _    lmet   lsft   lalt   lctl   _       _      @ms←   @ms↓   @ms→   _      _      mrgt
-       _      @mslw  @rem   @mfst  _       _      @ms↙   _      @ms↘   _
+       _      @mslw  @rem   @mfst  _       _      @ms↙   _      @ms↘   _ _
                                _ mlft _
 )
 
@@ -283,7 +321,7 @@
               @sc←   @sc↓   @sc↑   @sc→    _      _      _      _             _ _
        _      @ms↖   @ms↑   @ms↗   _       _      _      _      _      _      _ _
   _    _      @ms←   @ms↓   @ms→   _       _      lctl   lalt   lsft   lmet   _      mrgt
-       _      @ms↙   _      @ms↘   _       _      @mfst  @rem   @mslw  _
+       _      @ms↙   _      @ms↘   _       _      @mfst  @rem   @mslw  _ _
                                _ mlft _
 )
 
@@ -299,7 +337,7 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       home   pgup   @sc↑   pgdn   end    _ _
   _    lmet   lsft   lalt   lctl   _       _      @sc←   @sc↓   @sc→   _      _      mrgt
-       @sslw_l @rem  _      @sfst_l _      _      _      _      _      _
+       @sslw_l @rem  _      @sfst_l _      _      _      _      _      _ _
                                _ mlft _
 )
 
@@ -310,7 +348,7 @@
               _      _      _      _       _      _      _      _             _ _
        end    pgdn   @sc↑   pgup   home    _      _      _      _      _      _ _
   _    _      @sc←   @sc↓   @sc→   _       _      lctl   lalt   lsft   lmet   _      mrgt
-       _      _      _      _      _       _      @sfst_r _   @rem   @sslw_r
+       _      _      _      _      _       _      @sfst_r _   @rem   @sslw_r _
                                _ mlft _
 )
 
@@ -321,7 +359,7 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      @scf↑  _      _      _ _
   _    _      _      _      _       _      _      @scf←  @scf↓  @scf→  _      _      _
-       _      _      _      _      _       _      _      _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
                                _ _ _
 )
 
@@ -330,7 +368,7 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      @scs↑  _      _      _ _
   _    _      _      _      _       _      _      @scs←  @scs↓  @scs→  _      _      _
-       _      _      _      _      _       _      _      _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
                                _ _ _
 )
 
@@ -339,7 +377,7 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      @scf↑  _      _       _      _      _      _      _      _ _
   _    _      @scf←  @scf↓  @scf→  _       _      _      _      _      _      _      _
-       _      _      _      _      _       _      _      _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
                                _ _ _
 )
 
@@ -348,6 +386,21 @@
               _      _      _      _       _      _      _      _             _ _
        _      _      @scs↑  _      _       _      _      _      _      _      _ _
   _    _      @scs←  @scs↓  @scs→  _       _      _      _      _      _      _      _
-       _      _      _      _      _       _      _      _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
+                               _ _ _
+)
+
+;; ---- greek ----
+;; Space Cadet の Front キー相当。固定中は x / b も文字 (ξ / β) なので、トリガーでは解除できない。解除は esc だけ。
+;; 2 9 ' , . は、修飾キーが足されて判定が崩れないように、ホールドなしにする。
+;; 右 Shift は常に送っているので、右 Shift キーは左 Shift (大文字) にする
+
+;; x / b で入る
+(deflayer greek
+  @rem
+              2      _      _      _       _      _      _      9             _ _
+       '      ,      .      @gr_p  @gr_y   @gr_f  @gr_g  @gr_c  @gr_r  @gr_l  _ _
+  _    @gr_a  @gr_o  @gr_e  @gr_u  @gr_i   @gr_d  @gr_h  @gr_t  @gr_n  @gr_s  _      _
+       _      @gr_q  @gr_j  @gr_k  @gr_x   @gr_b  @gr_m  @gr_w  @gr_v  @gr_z  lsft
                                _ _ _
 )
