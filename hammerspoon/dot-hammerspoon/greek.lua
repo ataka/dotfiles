@@ -2,69 +2,84 @@
 --
 -- 仕様: https://github.com/ataka/Adv360-Pro-ZMK の greek-layer-ja.md
 --
--- 今は、ZMK の greek 層が送る修飾キーが左右を区別して届くかを確認するだけで、文字は変換しない。
--- キー・イベントには手を加えず、そのままアプリに渡す。
--- 結果は Hammerspoon の Console と、画面のアラートに表示する。
+-- ZMK の greek 層が送る「修飾キーの組み合わせ + 英字」を、ギリシャ文字に置き換える。
 --
--- ふだんの打鍵を記録しないように、⌃⌥⇧⌘ がすべて押されているキーだけを表示する。
+--   小文字: 左右の Command、左右の Control、右 Shift、左 Option + 英字
+--   大文字: さらに左 Shift を足す
+--
+-- 左右を区別するので、片側だけの ⌃⌥⇧⌘ + 英字は横取りしない。
 
 local M = {}
 
 local event = hs.eventtap.event
 local types = event.types
 local masks = event.rawFlagMasks
+local autorepeat = event.properties.keyboardEventAutorepeat
 
--- 表示する順番と名前
-local modifiers = {
-  { "LCmd",   masks.deviceLeftCommand },
-  { "RCmd",   masks.deviceRightCommand },
-  { "LCtl",   masks.deviceLeftControl },
-  { "RCtl",   masks.deviceRightControl },
-  { "LShift", masks.deviceLeftShift },
-  { "RShift", masks.deviceRightShift },
-  { "LAlt",   masks.deviceLeftAlternate },
-  { "RAlt",   masks.deviceRightAlternate },
+-- Space Cadet 準拠: キー = { 小文字, 大文字 }
+local letters = {
+  a = { "α", "Α" }, b = { "β", "Β" }, c = { "χ", "Χ" }, d = { "δ", "Δ" },
+  e = { "ε", "Ε" }, f = { "φ", "Φ" }, g = { "γ", "Γ" }, h = { "η", "Η" },
+  i = { "ι", "Ι" }, j = { "ϑ", "Θ" }, k = { "κ", "Κ" }, l = { "λ", "Λ" },
+  m = { "μ", "Μ" }, n = { "ν", "Ν" }, o = { "ο", "Ο" }, p = { "π", "Π" },
+  q = { "θ", "Θ" }, r = { "ρ", "Ρ" }, s = { "σ", "Σ" }, t = { "τ", "Τ" },
+  u = { "υ", "Υ" }, v = { "ς", "Σ" }, w = { "ω", "Ω" }, x = { "ξ", "Ξ" },
+  y = { "ψ", "Ψ" }, z = { "ζ", "Ζ" },
 }
+
+-- 左 Shift は大文字にするだけなので、greek 層かどうかの判定には含めない
+local greekMods = masks.deviceLeftCommand | masks.deviceRightCommand
+  | masks.deviceLeftControl | masks.deviceRightControl
+  | masks.deviceRightShift | masks.deviceLeftAlternate
+local checkedMods = greekMods | masks.deviceRightAlternate
 
 -- ⌃⌥⇧⌘ (左右は問わない)
 local allMods = masks.control | masks.alternate | masks.shift | masks.command
 
--- keyDown を表示したキー。対応する keyUp も表示するために覚えておく
+-- 置き換えたキー -> 出した文字。対応する keyUp とリピートも置き換えるために覚えておく
 local pressed = {}
 
-local function modifierNames(flags)
-  local names = {}
-  for _, modifier in ipairs(modifiers) do
-    local name, mask = modifier[1], modifier[2]
-    if flags & mask ~= 0 then
-      table.insert(names, name)
+-- flags に対応するギリシャ文字を返す。greek 層のキーでなければ nil を返す
+local function greekLetter(code, flags)
+  if flags & checkedMods ~= greekMods then
+    -- 調査用: 左右の組み合わせが違う ⌃⌥⇧⌘ だけを Console に出す
+    if flags & allMods == allMods then
+      print(string.format("greek: no match %s flags=0x%08x", hs.keycodes.map[code] or code, flags))
     end
+    return nil
   end
-  return table.concat(names, " ")
+  local letter = letters[hs.keycodes.map[code]]
+  if not letter then
+    return nil
+  end
+  return flags & masks.deviceLeftShift ~= 0 and letter[2] or letter[1]
+end
+
+-- 修飾キーなしで文字を出すイベント。戻り値で渡すと、このタップより後ろに流れるので、再び処理されない
+local function typeLetter(letter)
+  return {
+    event.newKeyEvent(0, true):setUnicodeString(letter),
+    event.newKeyEvent(0, false):setUnicodeString(letter),
+  }
 end
 
 local function handle(e)
   local code = e:getKeyCode()
-  local flags = e:rawFlags()
-  local isDown = e:getType() == types.keyDown
-  local matched = flags & allMods == allMods
 
-  if isDown and not matched then
+  if e:getType() == types.keyUp then
+    local wasGreek = pressed[code] ~= nil
     pressed[code] = nil
-    return false
+    return wasGreek
   end
-  if not isDown and not pressed[code] then
-    return false
-  end
-  pressed[code] = isDown or nil
 
-  local line = string.format("greek: %-4s %s [%s] flags=0x%08x",
-    isDown and "down" or "up", hs.keycodes.map[code] or code, modifierNames(flags), flags)
-  print(line)
-  if isDown then
-    hs.alert.show(line)
+  -- 次のキーと重なると、ZMK は修飾キーを先に外す。リピート中は同じ文字を出し続ける
+  local isRepeat = e:getProperty(autorepeat) ~= 0
+  local letter = isRepeat and pressed[code] or greekLetter(code, e:rawFlags())
+  pressed[code] = letter
+  if not letter then
+    return false
   end
-  return false
+  return true, typeLetter(letter)
 end
 
 function M.start()
