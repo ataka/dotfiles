@@ -11,6 +11,10 @@ config.use_ime = true
 -- FPS (Default: 60)
 config.max_fps = 120
 
+-- 描画バックエンド: WebGpu (macOS では Metal) にして、スクロールのカクつきを減らす
+config.front_end = 'WebGpu'
+config.webgpu_power_preference = 'HighPerformance'
+
 -- フォント
 -- font_style を書き換えると切り替わる (ホット・リロードですぐ反映される)。
 --   'monokomachi80' : MonoKomachi80 (MonoKomachi の日本語を平体 80% にしたもの)
