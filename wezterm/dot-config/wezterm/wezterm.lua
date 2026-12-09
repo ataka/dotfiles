@@ -17,18 +17,19 @@ config.webgpu_power_preference = 'HighPerformance'
 
 -- フォント
 -- font_style を書き換えると切り替わる (ホット・リロードですぐ反映される)。
---   'monokomachi80' : MonoKomachi80 (MonoKomachi の日本語を平体 80% にしたもの)
---   'monokomachi'   : MonoKomachi (MonoLisa r1 + BIZ UDGothic 1.25 倍を合成したフォント)
---   'monolisa'      : MonoLisa r1 + BIZ UDGothic をフォールバックで組み合わせる (以前の設定)
---   'udev'          : UDEV Gothic NFLG (Nerd Font 入り)
-local font_style = 'monokomachi80'
+--   'tsugimonocode80' : TsugiMonoCode80 (MonoLisaCode r2 + IBM Plex Sans JP 1.25 倍を合成し、日本語を平体 80% にしたもの)
+--   'monokomachi80'   : MonoKomachi80 (MonoKomachi の日本語を平体 80% にしたもの)
+--   'monokomachi'     : MonoKomachi (MonoLisa r1 + BIZ UDGothic 1.25 倍を合成したフォント)
+--   'monolisa'        : MonoLisa r1 + BIZ UDGothic をフォールバックで組み合わせる (以前の設定)
+--   'udev'            : UDEV Gothic NFLG (Nerd Font 入り)
+local font_style = 'tsugimonocode80'
 
 local font_setups = {}
 
--- MonoKomachi / MonoKomachi80 は、日本語も含めて 1 つのフォントになっている。
+-- 合成フォント (TsugiMonoCode80、MonoKomachi / MonoKomachi80) は、日本語も含めて 1 つのフォントになっている。
 -- イタリック・太字も同じファミリーにあり、イタリックでも日本語は直立になる。
 -- Nerd Font のアイコンは含まないので、Symbols Nerd Font Mono をフォールバックに入れる。
-local function monokomachi(family)
+local function merged_font(family)
   local function font(attrs)
     attrs.family = family
     return wezterm.font_with_fallback {
@@ -47,8 +48,9 @@ local function monokomachi(family)
   end
 end
 
-font_setups.monokomachi80 = monokomachi('MonoKomachi80')
-font_setups.monokomachi = monokomachi('MonoKomachi')
+font_setups.tsugimonocode80 = merged_font('TsugiMonoCode80')
+font_setups.monokomachi80 = merged_font('MonoKomachi80')
+font_setups.monokomachi = merged_font('MonoKomachi')
 
 -- MonoLisa r1 + BIZ UDGothic (Emacs の my-font-style 'monolisa と同じ組み合わせ)
 -- MonoLisa r1 と BIZ UDGothic には Nerd Font のアイコンがないので、
