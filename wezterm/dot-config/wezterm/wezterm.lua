@@ -120,31 +120,50 @@ wezterm.on('window-focus-changed', function(window, _)
   window:set_config_overrides(overrides)
 end)
 
--- ワークスペース
-local SOLID_LEFT_CIRCLE = wezterm.nerdfonts.ple_left_half_circle_thick
-local SOLID_RIGHT_CIRCLE = wezterm.nerdfonts.ple_right_half_circle_thick
-
-wezterm.on('update-status', function(window, pane)
-  local background = "#ef9f76" -- catppuccin.frappe.peach
-  local foreground = "#232634" -- catppuccin.frappe.crust
-  local edge_background = "none"
-  local edge_foreground = background
-
-  local workspace = window:active_workspace()
-  window:set_left_status(wezterm.format {
-    { Background = { Color = edge_background } },
-    { Foreground = { Color = edge_foreground } },
-    { Text = SOLID_LEFT_CIRCLE },
-    { Background = { Color = background } },
-    { Foreground = { Color = foreground } },
-    { Text = ' ' .. workspace .. ' ' },
-    { Background = { Color = edge_background } },
-    { Foreground = { Color = edge_foreground } },
-    { Text = SOLID_RIGHT_CIRCLE }
-  })
-end)
-
 -- タブバー
+-- ============================================================
+-- Starship のプロンプトのように、ワークスペースとタブを 1 本につなげて表示する。
+--
+--   ( workspace > 0: title > 1: title > 2: title >
+--
+--   ( : 左向きの半円 (U+E0B6)
+--   > : 塗りつぶした右向きの三角 (U+E0B0)
+--
+-- 色は Catppuccin Frappe のもの (starship.toml の palettes.catppuccin_frappe と同じ値)
+local palette = {
+  mauve = "#ca9ee6",
+  lavender = "#babbf1",
+  sapphire = "#85c1dc",
+  sky = "#99d1db",
+  yellow = "#e5c890",
+  crust = "#232634",
+  base = "#303446",
+}
+
+-- セグメントの背景色
+local colors = {
+  workspace = palette.mauve,
+  active_tab = palette.yellow,
+  -- アクティブでないタブは、この順にくり返す
+  inactive_tabs = { palette.lavender, palette.sapphire, palette.sky },
+  -- どのセグメントも文字は crust
+  foreground = palette.crust,
+  -- タブバーの背景 (ウィンドウの背景と同じ)
+  tab_bar = palette.base,
+}
+
+local LEFT_HALF_CIRCLE = wezterm.nerdfonts.ple_left_half_circle_thick -- U+E0B6
+local RIGHT_ARROW = wezterm.nerdfonts.pl_left_hard_divider -- U+E0B0
+
+-- タブの背景色。アクティブでないタブは、表示している番号 (0 始まりの tab_index) で決める。
+-- 0 は lavender、1 は sapphire、2 は sky、3 は lavender、…
+local function tab_background(tab)
+  if tab.is_active then
+    return colors.active_tab
+  end
+  return colors.inactive_tabs[tab.tab_index % #colors.inactive_tabs + 1]
+end
+
 -- タイトルバーを非表示
 config.window_decorations = "RESIZE"
 -- タブバーの表示
@@ -153,62 +172,68 @@ config.show_tabs_in_tab_bar = true
 config.tab_bar_at_bottom = true
 -- タブが一つの時でも非表示にしない
 -- config.hide_tab_bar_if_only_one_tab = true
--- falseにするとタブバーの透過が効かなくなる
--- config.use_fancy_tab_bar = false
-
--- タブバーの透過
-config.window_frame = {
-  inactive_titlebar_bg = "none",
-  active_titlebar_bg = "none",
-}
+-- retro タブバーにする。
+-- fancy タブバーはタブの間に余白を入れるので、セグメントを隙間なくつなげられない
+config.use_fancy_tab_bar = false
 
 -- タブバーを背景色に合わせる
 config.window_background_gradient = {
-  colors = { "#303446" }, -- catppuccin.frappe.base
+  colors = { palette.base },
+}
+config.colors = {
+  tab_bar = {
+    background = colors.tab_bar,
+  },
 }
 
 -- タブの追加ボタンを非表示
 config.show_new_tab_button_in_tab_bar = false
--- nightlyのみ使用可能
--- タブの閉じるボタンを非表示
--- config.show_close_tab_button_in_tabs = false
 
--- タブ同士の境界線を非表示
-config.colors = {
-  tab_bar = {
-    inactive_tab_edge = "none",
-  },
-}
+-- ワークスペース: 左端の半円と、ワークスペース名
+-- 右側の区切り (三角) は、タブ 0 の背景色によって色が変わるので、タブ 0 の側で描く。
+-- update-status はタブの切り替えにすぐには反応しないため、ここでは描かない。
+wezterm.on('update-status', function(window, pane)
+  window:set_left_status(wezterm.format {
+    { Background = { Color = colors.tab_bar } },
+    { Foreground = { Color = colors.workspace } },
+    { Text = LEFT_HALF_CIRCLE },
+    { Background = { Color = colors.workspace } },
+    { Foreground = { Color = colors.foreground } },
+    { Text = ' ' .. window:active_workspace() .. ' ' },
+  })
+end)
 
--- タブの形をカスタマイズ
--- タブの左側の装飾
-local SOLID_LEFT_ARROW = wezterm.nerdfonts.ple_lower_right_triangle
--- タブの右側の装飾
-local SOLID_RIGHT_ARROW = wezterm.nerdfonts.ple_lower_left_triangle
-
+-- タブ: 「番号: タイトル」と、右側の区切り
+-- 区切りは、自分の背景色を文字色にし、次のセグメントの背景色を背景にして描く。
+-- 最後のタブの次はタブバーの背景色にする。
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
-  local background = "#414559" -- catppuccin.frappe.surface0
-  local foreground = "#c6d0f5" -- catppuccin.frappe.text
-  local edge_background = "none"
-  if tab.is_active then
-    background = "#e5c890" -- catppuccin.frappe.yellow
-    foreground = "#232634" -- catppuccin.frappe.crust
+  local background = tab_background(tab)
+  local next_tab = tabs[tab.tab_index + 2] -- tabs は 1 始まり、tab_index は 0 始まり
+  local next_background = next_tab and tab_background(next_tab) or colors.tab_bar
+
+  local cells = {}
+
+  -- タブ 0 は、ワークスペースとの間の区切りを描く
+  if tab.tab_index == 0 then
+    table.insert(cells, { Background = { Color = background } })
+    table.insert(cells, { Foreground = { Color = colors.workspace } })
+    table.insert(cells, { Text = RIGHT_ARROW })
   end
-  local edge_foreground = background
 
-  local title = "   " .. tab.tab_index .. ": " .. wezterm.truncate_right(tab.active_pane.title, max_width - 1) .. "   "
+  -- タイトルは、前後の空白と区切りを除いた幅に収める
+  local prefix = ' ' .. tab.tab_index .. ': '
+  local separators = tab.tab_index == 0 and 2 or 1
+  local title_width = math.max(max_width - #prefix - 1 - separators, 1)
+  local title = prefix .. wezterm.truncate_right(tab.active_pane.title, title_width) .. ' '
 
-  return {
-    { Background = { Color = edge_background } },
-    { Foreground = { Color = edge_foreground } },
-    { Text = SOLID_LEFT_ARROW },
-    { Background = { Color = background } },
-    { Foreground = { Color = foreground } },
-    { Text = title },
-    { Background = { Color = edge_background } },
-    { Foreground = { Color = edge_foreground } },
-    { Text = SOLID_RIGHT_ARROW },
-  }
+  table.insert(cells, { Background = { Color = background } })
+  table.insert(cells, { Foreground = { Color = colors.foreground } })
+  table.insert(cells, { Text = title })
+  table.insert(cells, { Background = { Color = next_background } })
+  table.insert(cells, { Foreground = { Color = background } })
+  table.insert(cells, { Text = RIGHT_ARROW })
+
+  return cells
 end)
 
 -- キー設定を読み込む
