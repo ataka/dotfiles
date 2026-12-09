@@ -61,7 +61,7 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config option is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "O", "S", "T", "Z"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "O", "S", "T", "U", "Z"]
 
 on-window-detected = [
   {
@@ -125,6 +125,11 @@ on-window-detected = [
     run = 'move-node-to-workspace S'
   },
   {
+    if = 'test %{app-bundle-id} = org.hammerspoon.Hammerspoon', # Hammerspoon
+    check-further-callbacks = true,
+    run = 'move-node-to-workspace U'
+  },
+  {
     if = 'test %{app-bundle-id} = us.zoom.xos', # Zoom
     check-further-callbacks = true,
     run = ['layout floating', 'move-node-to-workspace Z']
@@ -170,6 +175,7 @@ outer.right =      10
 O = 'secondary' # For Microsoft Outlook
 S = 'secondary' # For Slack
 T = 'secondary' # For Microsoft Teams
+U = 'secondary' # For utilities (Hammerspoon)
 Z = 'secondary' # For Zoom
 
 # 'main' binding mode declaration
@@ -341,11 +347,13 @@ esc = 'mode main'
 o = ['workspace O', 'mode main']
 s = ['workspace S', 'mode main']
 t = ['workspace T', 'mode main']
+u = ['workspace U', 'mode main']
 z = ['workspace Z', 'mode main']
 
 shift-o = ['move-node-to-workspace O', 'mode main']
 shift-s = ['move-node-to-workspace S', 'mode main']
 shift-t = ['move-node-to-workspace T', 'mode main']
+shift-u = ['move-node-to-workspace U', 'mode main']
 shift-z = ['move-node-to-workspace Z', 'mode main']
 
 [mode.horizontal.binding]
