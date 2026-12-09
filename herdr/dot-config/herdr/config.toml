@@ -61,7 +61,7 @@ peach         = "#ef9f76" # peach
 # new_cwd = "follow"
 
 # Render pane images in Kitty graphics-compatible outer terminals.
-# kitty_graphics = true
+kitty_graphics = true
 
 [update]
 # Update channel used by background version checks and `herdr update`.
