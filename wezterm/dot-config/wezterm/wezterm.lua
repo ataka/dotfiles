@@ -224,5 +224,8 @@ config.leader = { key = "t", mods = "CTRL", timeout_milliseconds = 2000 }
 -- アプリが要求したときに Ctrl+2 などを区別して送れるようにする (herdr の prefix+ctrl+2 など)
 config.enable_kitty_keyboard = true
 
+-- Kitty グラフィックプロトコルを有効にする
+config.enable_kitty_graphics = true
+
 -- Return configuration
 return config
