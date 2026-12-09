@@ -10,3 +10,10 @@ greek.start()
 
 workspace = require("workspace")
 workspace.start()
+
+-- ビデオ通話のマイク・ミュート (~/project/media-control)
+-- media-control を置くまでコメントアウトしておく
+-- local mediaControl = os.getenv("HOME") .. "/project/media-control"
+-- package.path = package.path .. ";" .. mediaControl .. "/?.lua;" .. mediaControl .. "/?/init.lua"
+-- mute = require("mute")
+-- mute.start()
