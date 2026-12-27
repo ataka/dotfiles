@@ -134,6 +134,7 @@ install-cui: install-bat
 	brew install ripgrep
 	brew install screen
 	brew install starship
+	brew install svgo
 	brew install tldr
 	brew install tmux
 	brew install tree
