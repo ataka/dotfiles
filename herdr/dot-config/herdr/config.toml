@@ -158,6 +158,12 @@ navigate_workspace_down = ["down", "ctrl+n"]
 # width = "80%"
 # height = "80%"
 
+[[keys.command]]
+key = "prefix+alt+x"
+type = "popup"
+command = "bash ~/.config/herdr/rm-worktree.sh"
+description = "worktree・branch・workspace を削除"
+
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
 # [keys.indexed]
