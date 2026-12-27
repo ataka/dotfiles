@@ -124,7 +124,10 @@ clickable_roles = [
 #    "ax:AXGenericElement",
 ]
 ignore_clickable_check = false
-visible_check_enabled = true
+visible_check_enabled = false
+
+[hints.auto_refresh]
+enabled = true
 
 [hints.hotkeys]
 "Escape" = "idle"
@@ -147,6 +150,7 @@ visible_check_enabled = true
 "Shift+s" = "scroll"
 "Shift+g" = "recursive_grid --zoom-to-depth 1"
 "Shift+c" = "recursive_grid --zoom-to-depth 2"
+"Ctrl+r" = "action refresh_hints"
 
 [hints.ui]
 font_size = 12
