@@ -9,5 +9,8 @@ herdr/dot-config/herdr/session-snapshots/
 herdr/dot-config/herdr/*.log
 herdr/dot-config/herdr/herdr.sock*
 
+# Hammerspoon が作る Spoon のインストール先
+hammerspoon/dot-hammerspoon/Spoons/
+
 # Machine local git config
 git/dot-config/git/config.local
