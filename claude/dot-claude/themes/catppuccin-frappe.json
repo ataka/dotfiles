@@ -1,0 +1,12 @@
+{
+  "name": "Catppuccin Frappe",
+  "base": "dark-ansi",
+  "overrides": {
+    "diffAdded": "#475453",
+    "diffRemoved": "#544452",
+    "diffAddedWord": "#596b5e",
+    "diffRemovedWord": "#704f5c",
+    "diffAddedDimmed": "#3c444d",
+    "diffRemovedDimmed": "#423c4c"
+  }
+}
