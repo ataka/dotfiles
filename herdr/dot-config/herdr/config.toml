@@ -229,7 +229,7 @@ directory = "~/project/worktrees"
 
 # Pane scrollback lines to scroll per mouse wheel notch.
 # mouse_scroll_lines = 3
-mouse_scroll_lines = 1
+mouse_scroll_lines = 6
 
 # Ask for confirmation before closing a workspace
 # confirm_close = true
