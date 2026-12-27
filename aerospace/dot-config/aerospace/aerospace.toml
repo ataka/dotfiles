@@ -50,7 +50,9 @@ default-root-container-orientation = 'auto'
 # See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+# move-mouse monitor-lazy-center だとモニターを行き来するたびにポインターが中央に置かれるので、
+# Hammerspoon (~/.hammerspoon/mouse.lua) でモニターごとの位置を覚えて戻す
+on-focused-monitor-changed = ['exec-and-forget /opt/homebrew/bin/hs -c "mouse.onMonitorChanged()"']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
