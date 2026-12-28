@@ -1,0 +1,444 @@
+;; kanata Config file -- Home Row Mods on Kinesis Advantage 2 with Dvorak layout
+;; (based on kanata.kbd; the keyboard itself converts Qwerty to Dvorak)
+;; (with utility layer: hold Dvorak i / d, then e -> Eisu, t -> Kana, . -> Esc, d -> plain Dvorak (leave with esc, esc esc -> Esc))
+;; (left / right thumb ctrl: tap -> Eisu / Kana, hold -> control)
+;; (thumb home / pgup: tap -> Home / PgUp, hold -> command)
+;; (cursor / mouse / scroll layers: the hand holding the trigger gets modifiers
+;;  on its home row, and the other hand operates)
+;; (with cursor layer: hold Dvorak k / m, then h t n c / o e u . -> arrows)
+;; (with mouse layer: hold Dvorak j / w, then h t n c / o e u . -> move,
+;;  spc / ret, bspc / del -> left / right click, k / m -> fast, q / v -> slow,
+;;  6 7 8 9 / 2 3 4 5 -> scroll left / down / up / right)
+;; (with scroll layer: hold Dvorak q / v, then h t n c / o e u . -> scroll,
+;;  top row -> home / pgup / pgdn / end, thumbs -> clicks,
+;;  k / m -> fast, ; / z -> slow)
+;; (with greek layer: hold Dvorak x / b, then letters -> Greek letters via Hammerspoon)
+;; (utility + trigger -> stay in the same layer as holding the trigger;
+;;  leave with esc or the same trigger; greek: esc only)
+;;
+;; Masayuki Ataka <masayuki.ataka@gmail.com>
+
+;;
+;; sudo kanata -c ~/.config/kanata/kanata-advantage2.kbd
+;;
+
+;; ---------------------------------------------------------------------------
+;; tap-hold は Adv360 Pro (ZMK) の &hm と同じ感触にそろえるためのメモ
+;; ---------------------------------------------------------------------------
+;;
+;; https://github.com/ataka/Adv360-Pro-ZMK/blob/feature/hrm-2026-03-04/config/adv360.keymap
+;;
+;;   hm: homerow_mods {
+;;       compatible = "zmk,behavior-hold-tap";
+;;       tapping-term-ms = <200>;
+;;       quick_tap_ms = <175>;
+;;       flavor = "tap-preferred";
+;;   };
+;;
+;; ZMK の挙動 (app/src/behaviors/behavior_hold_tap.c) と kanata での対応:
+;;   - tap-preferred           : 200ms 経過でのみ HOLD。自分を先に離せば TAP。
+;;                               他キーの押下・解放では決まらず、溜めておいて後で再生する。
+;;                               -> 素の tap-hold (tap-hold-release などの early hold を使わない)
+;;   - tapping-term-ms 200     -> hold-timeout $ht = 200
+;;   - quick_tap_ms 175        : 同じキーをタップしたあと、前回の *押下* から 175ms 以内に
+;;                               押し直すと常に TAP (押しっぱなしでリピート)。
+;;                               間に別のキーを押すと無効。
+;;                               -> tap-repress-timeout $tr = 175 (kanata も同じ数え方)
+;;   - 待機中に押した別の hold-tap のタイマーは、再生後も *元の押下時刻* から数える。
+;;                               -> concurrent-tap-hold yes
+;;                               (no だと a + o で Command+Shift にするのに 400ms かかる)
+;;   - require-prior-idle-ms は未設定 -> tap-hold-require-prior-idle 0
+;;   - ZMK はすべてのキー位置のイベントを溜める。
+;;                               -> process-unmapped-keys yes
+;;                               (no だと、待機中に押した space など defsrc 外のキーが
+;;                               先に出力されてしまう)
+;;
+;; レイヤー用の tap-hold (i / d / k / m など) は、ZMK の &lth と同じく hold-timeout だけ短くする ($lt = 150)。
+
+(defcfg
+  macos-dev-names-include ("Advantage2 Keyboard")
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+  tap-hold-require-prior-idle 0
+  ;; cursor layer を layer-switch で固定したとき、`_` を defsrc ではなく
+  ;; 最初の層 (homerowmods) へ委譲させる。KMonad の layer-add と同じ見え方にするため。
+  delegate-to-first-layer yes
+  ;; マウス層: 縦と横の加速を共有し (ZMK の &mmv と同じ)、斜め移動をなめらかにする
+  movemouse-inherit-accel-state yes
+  movemouse-smooth-diagonals yes
+)
+
+;; 本体が Dvorak に変換して送るので、defsrc も Dvorak で書く。
+;; 親指の Ctrl などは PC モードのキーコード。Mac モードでは変わるので合わなくなる。
+;; a の左隣は本体の設定で Esc に変えてあり、左上の Esc と同じ esc が届く。どちらも同じ動作になる。
+;; 最後の行は親指キーの残り。左右の Alt の位置からはどちらも lalt が届くので、書かずにそのまま通す
+(defsrc
+  esc
+            2 3 4 5  6 7 8 9 - =
+          ' , . p y  f g c r l [ ]
+          a o e u i  d h t n s \ ret
+          ; q j k x  b m w v z rsft
+             lctl spc rctl
+     bspc del home pgup
+)
+
+;; met -> command
+;; alt -> option
+;; sft -> shift
+;; ctl -> control
+
+;; hyp -> hyper
+;; sup -> super
+
+(defvar
+  ;; tap-repress-timeout: ZMK の quick-tap-ms と同じ
+  tr 175
+  ;; hold-timeout: ZMK の tapping-term-ms と同じ
+  ht 200
+  ;; レイヤー・キー (i / d / k / m など) 用の hold-timeout。
+  ;; 200ms だと D(hold)-e(tap) が間に合わず "de" になるので短くする
+  lt 150
+
+  ;; マウス移動: 19ms ごとに 2px から始めて、300ms で 16px (= 約 842px/s) まで加速する。
+  ;; ZMK の ZMK_POINTING_DEFAULT_MOVE_VAL 840 と、既定の time-to-max-speed-ms 300 に近づけた値。
+  ;; movemouse-speed は 1 回分の px を四捨五入するので、1/4 倍がちょうど割り切れるように
+  ;; mmax を 4 の倍数にして、速さは間隔のほうで合わせる
+  mi 19
+  ma 300
+  mmin 2
+  mmax 16
+
+  ;; スクロール: 50ms ごとに 1 行 (= 1 秒に 20 行)。ZMK の ZMK_POINTING_DEFAULT_SCRL_VAL 20 に近づけた値。
+  ;; macOS 版の kanata は distance を「行数」としてそのまま使うので、ドキュメント例の 120 は大きすぎる
+  wi 50
+  wd 1
+  ;; スクロールの高速 / 低速。mwheel には movemouse-speed に当たるものが無いので、
+  ;; 速さの違う mwheel を置いた層を重ねる。1 行より細かくできないので間隔で調整する
+  ;;   高速: 17ms ごとに 1 行 (= 約 3 倍)
+  ;;   低速: 200ms ごとに 1 行 (= 1/4 倍)
+  wfi 17
+  wsi 200
+)
+
+(defalias
+  ;; m_a_' / m_a_l は command + option。
+  ;; ホームロウの小指と中指で (薬指を浮かせて) 同時に押さえるのが難しいため
+  m_a_' (tap-hold $tr $ht ' (multi lmet lalt))
+  hyp_, (tap-hold $tr $ht , ralt)
+  sup_. (tap-hold $tr $ht . rctl)
+  met_p (tap-hold $tr $ht p rmet)
+  ctl_y (tap-hold $tr $ht y lctl)
+
+  ctl_f (tap-hold $tr $ht f lctl)
+  met_g (tap-hold $tr $ht g rmet)
+  sup_c (tap-hold $tr $ht c rctl)
+  hyp_r (tap-hold $tr $ht r ralt)
+  m_a_l (tap-hold $tr $ht l (multi lmet lalt))
+
+  ;; hyper + shift: hyp_, / hyp_r の 1 つ上 (数字段の 2 / 9)。
+  ;; hyp_, / hyp_r の真下が sft_o / sft_n で、片手で同時に押しにくいため
+  h_s_2 (tap-hold $tr $ht 2 (multi ralt lsft))
+  h_s_9 (tap-hold $tr $ht 9 (multi ralt lsft))
+
+  ;; 親指キー: ZMK の &mt (hold-preferred) に合わせて tap-hold-press を使う。
+  ;; ほかのキーを押した瞬間に修飾キーに決まり、単独で押して離したときだけタップになる。
+  ;; トラックパッドのクリックは kanata から見えないので、クリックと組み合わせるときは $ht 待つ必要がある
+  ctl_eis (tap-hold-press $tr $ht eisu lctl)
+  ctl_kan (tap-hold-press $tr $ht kana lctl)
+  met_hom (tap-hold-press $tr $ht home lmet)
+  met_pgu (tap-hold-press $tr $ht pgup lmet)
+
+  met_a (tap-hold $tr $ht a lmet)
+  sft_o (tap-hold $tr $ht o lsft)
+  alt_e (tap-hold $tr $ht e lalt)
+  ctl_u (tap-hold $tr $ht u lctl)
+
+  ctl_h (tap-hold $tr $ht h lctl)
+  alt_t (tap-hold $tr $ht t lalt)
+  sft_n (tap-hold $tr $ht n lsft)
+  met_s (tap-hold $tr $ht s lmet)
+
+  ;; utility layer (hold Dvorak i / d)
+  uti_i (tap-hold $tr $lt i (layer-while-held utility))
+  uti_d (tap-hold $tr $lt d (layer-while-held utility))
+
+  ;; cursor / mouse / scroll は、操作する手で層を分ける (ZMK の層名と同じ)。
+  ;;   *_l : 左手で操作する。右手のトリガー (m / w / v) で入り、右手は修飾キー
+  ;;   *_r : 右手で操作する。左手のトリガー (k / j / q) で入り、左手は修飾キー
+  cur_m (tap-hold $tr $lt m (layer-while-held cursor_l))
+  cur_k (tap-hold $tr $lt k (layer-while-held cursor_r))
+  mou_w (tap-hold $tr $lt w (layer-while-held mouse_l))
+  mou_j (tap-hold $tr $lt j (layer-while-held mouse_r))
+  scr_v (tap-hold $tr $lt v (layer-while-held scroll_l))
+  scr_q (tap-hold $tr $lt q (layer-while-held scroll_r))
+
+  ;; greek は左右どちらのトリガーでも同じ層に入る
+  grk_x (tap-hold $tr $lt x (layer-while-held greek))
+  grk_b (tap-hold $tr $lt b (layer-while-held greek))
+
+  ;; utility + トリガーで固定する。
+  ;; ホールドで入るのと同じ層 (左手のトリガーなら *_r = 右手で操作) に固定し、同じキーで解除できるようにする。
+  ;; kanata には layer-add / layer-rem が無いので、ベース層の切り替えで代用する
+  lk_cur_l (layer-switch cursor_l)
+  lk_cur_r (layer-switch cursor_r)
+  lk_mou_l (layer-switch mouse_l)
+  lk_mou_r (layer-switch mouse_r)
+  lk_scr_l (layer-switch scroll_l)
+  lk_scr_r (layer-switch scroll_r)
+  lk_grk (layer-switch greek)
+  ;; 固定の解除 (esc と、各層のトリガーの位置)
+  rem (layer-switch homerowmods)
+  ;; 素の Dvorak (ホーム・ロウ・モッドもレイヤー・キーも無い) に切り替える。esc で戻る
+  lk_dvo (layer-switch dvorak)
+  ;; dvorak 層の esc: 1 回で homerowmods に戻る、200ms 以内に 2 回で Esc を送る。
+  ;; 1 回押しは 2 回目を待つので、戻るのが 200ms 遅れる
+  dvo_esc (tap-dance 200 (@rem esc))
+
+  ms↑ (movemouse-accel-up    $mi $ma $mmin $mmax)
+  ms↓ (movemouse-accel-down  $mi $ma $mmin $mmax)
+  ms← (movemouse-accel-left  $mi $ma $mmin $mmax)
+  ms→ (movemouse-accel-right $mi $ma $mmin $mmax)
+  ;; 斜め: 縦と横を同時に動かす (movemouse-smooth-diagonals でなめらかになる)
+  ms↖ (multi (movemouse-accel-up   $mi $ma $mmin $mmax) (movemouse-accel-left  $mi $ma $mmin $mmax))
+  ms↗ (multi (movemouse-accel-up   $mi $ma $mmin $mmax) (movemouse-accel-right $mi $ma $mmin $mmax))
+  ms↙ (multi (movemouse-accel-down $mi $ma $mmin $mmax) (movemouse-accel-left  $mi $ma $mmin $mmax))
+  ms↘ (multi (movemouse-accel-down $mi $ma $mmin $mmax) (movemouse-accel-right $mi $ma $mmin $mmax))
+  ;; ZMK の mouse_low_layer と mouse_high_layer に相当 (ZMK は 1/3 倍と 2 倍、こちらは 1/4 倍と 3 倍)
+  mslw (movemouse-speed 25)
+  mfst (movemouse-speed 300)
+
+  ;; ナチュラル・スクロールに合わせて、上下も左右も反転する。
+  ;; macOS の「ナチュラルなスクロール」は kanata が合成したスクロールにはかからず、
+  ;; kanata にも反転の設定項目が無いため (ZMK の INPUT_TRANSFORM_X_INVERT | Y_INVERT と同じ向き)
+  sc↑ (mwheel-down  $wi $wd)
+  sc↓ (mwheel-up    $wi $wd)
+  sc← (mwheel-right $wi $wd)
+  sc→ (mwheel-left  $wi $wd)
+  scf↑ (mwheel-down  $wfi $wd)
+  scf↓ (mwheel-up    $wfi $wd)
+  scf← (mwheel-right $wfi $wd)
+  scf→ (mwheel-left  $wfi $wd)
+  scs↑ (mwheel-down  $wsi $wd)
+  scs↓ (mwheel-up    $wsi $wd)
+  scs← (mwheel-right $wsi $wd)
+  scs→ (mwheel-left  $wsi $wd)
+  ;; 押さえている間だけ、高速 / 低速の層を scroll_l / scroll_r の上に重ねる。
+  ;; 速さはスクロール・キーを押した時点で決まるので、切り替えたらスクロール・キーを押し直す
+  sfst_l (layer-while-held scroll_l_fast)
+  sslw_l (layer-while-held scroll_l_slow)
+  sfst_r (layer-while-held scroll_r_fast)
+  sslw_r (layer-while-held scroll_r_slow)
+
+  ;; ギリシャ文字: 左右の Command と Control、右 Shift、左 Option + 英字を送り、Hammerspoon がギリシャ文字に変える。
+  ;; ZMK の greek 層と同じ組み合わせ。人間には打てないので、アプリのショートカットとぶつからない。
+  ;; 左右の Command は先頭と末尾に離して書く。kanata は書いた順に押し、書いた順に離すので、
+  ;; 隣に書くと一瞬だけ左右の Command だけになり、ChatGPT アプリの Appshots (両方の Command) が働く。
+  ;; o / n はホールドで左 Shift (大文字)
+  gr_p M-C-RC-RS-A-RM-p
+  gr_y M-C-RC-RS-A-RM-y
+  gr_f M-C-RC-RS-A-RM-f
+  gr_g M-C-RC-RS-A-RM-g
+  gr_c M-C-RC-RS-A-RM-c
+  gr_r M-C-RC-RS-A-RM-r
+  gr_l M-C-RC-RS-A-RM-l
+  gr_a M-C-RC-RS-A-RM-a
+  gr_o (tap-hold $tr $ht M-C-RC-RS-A-RM-o lsft)
+  gr_e M-C-RC-RS-A-RM-e
+  gr_u M-C-RC-RS-A-RM-u
+  gr_i M-C-RC-RS-A-RM-i
+  gr_d M-C-RC-RS-A-RM-d
+  gr_h M-C-RC-RS-A-RM-h
+  gr_t M-C-RC-RS-A-RM-t
+  gr_n (tap-hold $tr $ht M-C-RC-RS-A-RM-n lsft)
+  gr_s M-C-RC-RS-A-RM-s
+  gr_q M-C-RC-RS-A-RM-q
+  gr_j M-C-RC-RS-A-RM-j
+  gr_k M-C-RC-RS-A-RM-k
+  gr_x M-C-RC-RS-A-RM-x
+  gr_b M-C-RC-RS-A-RM-b
+  gr_m M-C-RC-RS-A-RM-m
+  gr_w M-C-RC-RS-A-RM-w
+  gr_v M-C-RC-RS-A-RM-v
+  gr_z M-C-RC-RS-A-RM-z
+)
+
+;; 最初に定義した層が起動時のベース層になる
+(deflayer homerowmods
+  esc
+              @h_s_2 3      4      5       6      7      8      @h_s_9      - =
+       @m_a_' @hyp_, @sup_. @met_p @ctl_y  @ctl_f @met_g @sup_c @hyp_r @m_a_l [ ]
+       @met_a @sft_o @alt_e @ctl_u @uti_i  @uti_d @ctl_h @alt_t @sft_n @met_s \      ret
+            ; @scr_q @mou_j @cur_k @grk_x  @grk_b @cur_m @mou_w @scr_v      z rsft
+                        @ctl_eis spc @ctl_kan
+             bspc del @met_hom @met_pgu
+)
+
+;; kana -> かな (Lang1), eisu -> 英数 (Lang2), . -> esc, d -> 素の Dvorak 層
+;; 下段: ホールドで入るのと同じ層で固定する (左手のトリガーは *_r = 右手で操作、右手のトリガーは *_l = 左手で操作)
+(deflayer utility
+  _
+              _      _      _      _       _      _      _      _             _ _
+       _      _      esc    _      _       _      _      _      _      _      _ _
+       _      _      eisu   _      _       @lk_dvo _     kana   _      _      _      _
+       _ @lk_scr_r @lk_mou_r @lk_cur_r @lk_grk   @lk_grk @lk_cur_l @lk_mou_l @lk_scr_l _ _
+                               _ _ _
+             _ _ _ _
+)
+
+;; 素の Dvorak: tap-hold を使わず、すべてのキーをそのまま出す。
+;; delegate-to-first-layer のため `_` は homerowmods に委譲されてしまうので、全キーを明示する。
+;; esc は 1 回で homerowmods に戻り、2 回連続で Esc を送る
+(deflayer dvorak
+  @dvo_esc
+              2      3      4      5       6      7      8      9             - =
+       '      ,      .      p      y       f      g      c      r      l      [ ]
+       a      o      e      u      i       d      h      t      n      s      \      ret
+       ;      q      j      k      x       b      m      w      v      z      rsft
+                            lctl spc rctl
+             bspc del home pgup
+)
+
+;; ---- cursor ----
+;; トリガーは人差し指 (k / m)。長く押さえたまま、中指・薬指・小指で修飾キーを押せる。
+;; 人差し指の ctrl が押せなくなるので薬指 (q / v) に、shift も中指 (j / w) に足している
+
+;; m で入る: 右手 h t n s = 修飾キー、w / v = shift / ctrl、左手 . / o e u = 矢印
+(deflayer cursor_l
+  @rem
+              _      _      _      _       _      _      _      _             _ _
+       _      _      up     _      _       _      _      _      _      _      _ _
+       _      left   down   right  _       _      lctl   lalt   lsft   lmet   _      _
+       _      _      _      _      _       _      @rem   lsft   lctl   _ _
+                               _ _ _
+             _ _ _ _
+)
+
+;; k で入る: 左手 a o e u = 修飾キー、j / q = shift / ctrl、右手 c / h t n = 矢印
+(deflayer cursor_r
+  @rem
+              _      _      _      _       _      _      _      _             _ _
+       _      _      _      _      _       _      _      up     _      _      _ _
+       lmet   lsft   lalt   lctl   _       _      left   down   right  _      _      _
+       _      lctl   lsft   @rem   _       _      _      _      _      _ _
+                               _ _ _
+             _ _ _ _
+)
+
+;; ---- mouse ----
+;; ZMK の mouse_layer と同じ移動キーの配置。
+;; 数字段は、ドラッグ中に層を切り替えずに使える簡易スクロール (vi と同じ ← ↓ ↑ → の順。あえて左右の鏡像にしていない)。
+;; movemouse-speed はスクロールには効かないので、簡易スクロールの速さは変わらない。
+;; 速度の切り替えはトリガーの両隣。よく使う高速を人差し指 (k / m)、低速を薬指 (q / v) に置く
+
+;; w で入る: 右手 h t n s = 修飾キー、m / v = 高速 / 低速、
+;;           左手 . / o e u = 移動、, p / q k = 斜め (↖ ↗ / ↙ ↘)、
+;;           2 3 4 5 = スクロール (← ↓ ↑ →)
+(deflayer mouse_l
+  @rem
+              @sc←   @sc↓   @sc↑   @sc→    _      _      _      _             _ _
+       _      @ms↖   @ms↑   @ms↗   _       _      _      _      _      _      _ _
+       _      @ms←   @ms↓   @ms→   _       _      lctl   lalt   lsft   lmet   _      mrgt
+       _      @ms↙   _      @ms↘   _       _      @mfst  @rem   @mslw  _ _
+                               _ mlft _
+             mlft mrgt _ _
+)
+
+;; j で入る: 左手 a o e u = 修飾キー、k / q = 高速 / 低速、
+;;           右手 c / h t n = 移動、g r / m v = 斜め (↖ ↗ / ↙ ↘)、
+;;           6 7 8 9 = スクロール (← ↓ ↑ →)
+(deflayer mouse_r
+  @rem
+              _      _      _      _       @sc←   @sc↓   @sc↑   @sc→             _ _
+       _      _      _      _      _       _      @ms↖   @ms↑   @ms↗   _      _ _
+       lmet   lsft   lalt   lctl   _       _      @ms←   @ms↓   @ms→   _      _      mrgt
+       _      @mslw  @rem   @mfst  _       _      @ms↙   _      @ms↘   _ _
+                               _ mlft _
+             mlft mrgt _ _
+)
+
+;; ---- scroll ----
+;; ZMK の scroll_layer と同じスクロール配置に、上段のページ移動キーを足したもの。
+;; 上段は左右で鏡像 (人差し指側が home)。
+;; 速度の切り替えは、よく使う高速を人差し指 (k / m)、低速を小指 (; / z) に置く
+
+;; v で入る: 右手 h t n s = 修飾キー、m / z = 高速 / 低速、
+;;           左手 . / o e u = スクロール、' , . p y = end pgdn ↑ pgup home
+(deflayer scroll_l
+  @rem
+              _      _      _      _       _      _      _      _             _ _
+       end    pgdn   @sc↑   pgup   home    _      _      _      _      _      _ _
+       _      @sc←   @sc↓   @sc→   _       _      lctl   lalt   lsft   lmet   _      mrgt
+       _      _      _      _      _       _      @sfst_l _   @rem   @sslw_l _
+                               _ mlft _
+             mlft mrgt _ _
+)
+
+;; q で入る: 左手 a o e u = 修飾キー、k / ; = 高速 / 低速、
+;;           右手 c / h t n = スクロール、f g c r l = home pgup ↑ pgdn end
+(deflayer scroll_r
+  @rem
+              _      _      _      _       _      _      _      _             _ _
+       _      _      _      _      _       home   pgup   @sc↑   pgdn   end    _ _
+       lmet   lsft   lalt   lctl   _       _      @sc←   @sc↓   @sc→   _      _      mrgt
+       @sslw_r @rem  _      @sfst_r _      _      _      _      _      _ _
+                               _ mlft _
+             mlft mrgt _ _
+)
+
+;; 高速 / 低速の層: スクロール・キーだけを置き換え、ほかは `_` で下の scroll_l / scroll_r に任せる
+
+(deflayer scroll_l_fast
+  _
+              _      _      _      _       _      _      _      _             _ _
+       _      _      @scf↑  _      _       _      _      _      _      _      _ _
+       _      @scf←  @scf↓  @scf→  _       _      _      _      _      _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
+                               _ _ _
+             _ _ _ _
+)
+
+(deflayer scroll_l_slow
+  _
+              _      _      _      _       _      _      _      _             _ _
+       _      _      @scs↑  _      _       _      _      _      _      _      _ _
+       _      @scs←  @scs↓  @scs→  _       _      _      _      _      _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
+                               _ _ _
+             _ _ _ _
+)
+
+(deflayer scroll_r_fast
+  _
+              _      _      _      _       _      _      _      _             _ _
+       _      _      _      _      _       _      _      @scf↑  _      _      _ _
+       _      _      _      _       _      _      @scf←  @scf↓  @scf→  _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
+                               _ _ _
+             _ _ _ _
+)
+
+(deflayer scroll_r_slow
+  _
+              _      _      _      _       _      _      _      _             _ _
+       _      _      _      _      _       _      _      @scs↑  _      _      _ _
+       _      _      _      _       _      _      @scs←  @scs↓  @scs→  _      _      _
+       _      _      _      _      _       _      _      _      _      _ _
+                               _ _ _
+             _ _ _ _
+)
+
+;; ---- greek ----
+;; Space Cadet の Front キー相当。固定中は x / b も文字 (ξ / β) なので、トリガーでは解除できない。解除は esc だけ。
+;; 2 9 ' , . は、修飾キーが足されて判定が崩れないように、ホールドなしにする。
+;; 右 Shift は常に送っているので、右 Shift キーは左 Shift (大文字) にする
+
+;; x / b で入る
+(deflayer greek
+  @rem
+              2      _      _      _       _      _      _      9             _ _
+       '      ,      .      @gr_p  @gr_y   @gr_f  @gr_g  @gr_c  @gr_r  @gr_l  _ _
+       @gr_a  @gr_o  @gr_e  @gr_u  @gr_i   @gr_d  @gr_h  @gr_t  @gr_n  @gr_s  _      _
+       _      @gr_q  @gr_j  @gr_k  @gr_x   @gr_b  @gr_m  @gr_w  @gr_v  @gr_z  lsft
+                               _ _ _
+             _ _ _ _
+)
