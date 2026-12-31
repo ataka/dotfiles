@@ -13,8 +13,9 @@
 ;;  top row -> home / pgup / pgdn / end, thumbs -> clicks,
 ;;  k / m -> fast, ; / z -> slow)
 ;; (with greek layer: hold Dvorak x / b, then letters -> Greek letters via Hammerspoon)
+;; (with symbol layer: hold Dvorak ; / z, then keys at the Qwerty positions -> math symbols via Hammerspoon)
 ;; (utility + trigger -> stay in the same layer as holding the trigger;
-;;  leave with esc or the same trigger; greek: esc only)
+;;  leave with esc or the same trigger; greek / symbol: esc only)
 ;;
 ;; Masayuki Ataka <masayuki.ataka@gmail.com>
 
@@ -71,10 +72,11 @@
 ;; 本体が Dvorak に変換して送るので、defsrc も Dvorak で書く。
 ;; 親指の Ctrl などは PC モードのキーコード。Mac モードでは変わるので合わなくなる。
 ;; a の左隣は本体の設定で Esc に変えてあり、左上の Esc と同じ esc が届く。どちらも同じ動作になる。
+;; grv は ` のキー (記号層の ± を置く)。
 ;; 最後の行は親指キーの残り。左右の Alt の位置からはどちらも lalt が届くので、書かずにそのまま通す
 (defsrc
   esc
-            2 3 4 5  6 7 8 9 - =
+  grv       2 3 4 5  6 7 8 9 - =
           ' , . p y  f g c r l [ ]
           a o e u i  d h t n s \ ret
           ; q j k x  b m w v z rsft
@@ -176,6 +178,10 @@
   grk_x (tap-hold $tr $lt x (layer-while-held greek))
   grk_b (tap-hold $tr $lt b (layer-while-held greek))
 
+  ;; symbol も左右どちらのトリガーでも同じ層に入る
+  sym_sc (tap-hold $tr $lt ; (layer-while-held symbol))
+  sym_z (tap-hold $tr $lt z (layer-while-held symbol))
+
   ;; utility + トリガーで固定する。
   ;; ホールドで入るのと同じ層 (左手のトリガーなら *_r = 右手で操作) に固定し、同じキーで解除できるようにする。
   ;; kanata には layer-add / layer-rem が無いので、ベース層の切り替えで代用する
@@ -186,6 +192,7 @@
   lk_scr_l (layer-switch scroll_l)
   lk_scr_r (layer-switch scroll_r)
   lk_grk (layer-switch greek)
+  lk_sym (layer-switch symbol)
   ;; 固定の解除 (esc と、各層のトリガーの位置)
   rem (layer-switch homerowmods)
   ;; 素の Dvorak (ホーム・ロウ・モッドもレイヤー・キーも無い) に切り替える。esc で戻る
@@ -260,15 +267,50 @@
   gr_w M-C-RC-RS-A-RM-w
   gr_v M-C-RC-RS-A-RM-v
   gr_z M-C-RC-RS-A-RM-z
+
+  ;; 記号: 左右の Command と Control、右 Shift、右 Option + キーを送り、Hammerspoon が記号に変える。
+  ;; ZMK の symbol 層と同じ組み合わせ (右 Option = Top)。左右の Command の書き方はギリシャ文字と同じ。
+  ;; Space Cadet の Top の記号はキーの位置に合わせるので、Qwerty の文字のキーコードを送る
+  ;; (sy_q は Dvorak の ' の位置に置く)。
+  ;; ± は Space Cadet の : のキー、‹ › は { } のキーの Top。Adv360 と同じく ` と [ ] に置く
+  sy_q M-C-RC-RS-RA-RM-q
+  sy_w M-C-RC-RS-RA-RM-w
+  sy_e M-C-RC-RS-RA-RM-e
+  sy_r M-C-RC-RS-RA-RM-r
+  sy_t M-C-RC-RS-RA-RM-t
+  sy_y M-C-RC-RS-RA-RM-y
+  sy_u M-C-RC-RS-RA-RM-u
+  sy_i M-C-RC-RS-RA-RM-i
+  sy_o M-C-RC-RS-RA-RM-o
+  sy_p M-C-RC-RS-RA-RM-p
+  sy_a M-C-RC-RS-RA-RM-a
+  sy_s M-C-RC-RS-RA-RM-s
+  sy_d M-C-RC-RS-RA-RM-d
+  sy_f M-C-RC-RS-RA-RM-f
+  sy_g M-C-RC-RS-RA-RM-g
+  sy_h M-C-RC-RS-RA-RM-h
+  sy_j M-C-RC-RS-RA-RM-j
+  sy_k M-C-RC-RS-RA-RM-k
+  sy_l M-C-RC-RS-RA-RM-l
+  sy_z M-C-RC-RS-RA-RM-z
+  sy_x M-C-RC-RS-RA-RM-x
+  sy_c M-C-RC-RS-RA-RM-c
+  sy_v M-C-RC-RS-RA-RM-v
+  sy_b M-C-RC-RS-RA-RM-b
+  sy_n M-C-RC-RS-RA-RM-n
+  sy_m M-C-RC-RS-RA-RM-m
+  sy_grv M-C-RC-RS-RA-RM-grv
+  sy_lbrc M-C-RC-RS-RA-RM-[
+  sy_rbrc M-C-RC-RS-RA-RM-]
 )
 
 ;; 最初に定義した層が起動時のベース層になる
 (deflayer homerowmods
   esc
-              @h_s_2 3      4      5       6      7      8      @h_s_9      - =
+  grv         @h_s_2 3      4      5       6      7      8      @h_s_9      - =
        @m_a_' @hyp_, @sup_. @met_p @ctl_y  @ctl_f @met_g @sup_c @hyp_r @m_a_l [ ]
        @met_a @sft_o @alt_e @ctl_u @uti_i  @uti_d @ctl_h @alt_t @sft_n @met_s \      ret
-            ; @scr_q @mou_j @cur_k @grk_x  @grk_b @cur_m @mou_w @scr_v      z rsft
+      @sym_sc @scr_q @mou_j @cur_k @grk_x  @grk_b @cur_m @mou_w @scr_v @sym_z rsft
                         @ctl_eis spc @ctl_kan
              bspc del @met_hom @met_pgu
 )
@@ -277,10 +319,10 @@
 ;; 下段: ホールドで入るのと同じ層で固定する (左手のトリガーは *_r = 右手で操作、右手のトリガーは *_l = 左手で操作)
 (deflayer utility
   _
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      esc    _      _       _      _      _      _      _      _ _
        _      _      eisu   _      _       @lk_dvo _     kana   _      _      _      _
-       _ @lk_scr_r @lk_mou_r @lk_cur_r @lk_grk   @lk_grk @lk_cur_l @lk_mou_l @lk_scr_l _ _
+       @lk_sym @lk_scr_r @lk_mou_r @lk_cur_r @lk_grk   @lk_grk @lk_cur_l @lk_mou_l @lk_scr_l @lk_sym _
                                _ _ _
              _ _ _ _
 )
@@ -290,7 +332,7 @@
 ;; esc は 1 回で homerowmods に戻り、2 回連続で Esc を送る
 (deflayer dvorak
   @dvo_esc
-              2      3      4      5       6      7      8      9             - =
+  grv         2      3      4      5       6      7      8      9             - =
        '      ,      .      p      y       f      g      c      r      l      [ ]
        a      o      e      u      i       d      h      t      n      s      \      ret
        ;      q      j      k      x       b      m      w      v      z      rsft
@@ -305,7 +347,7 @@
 ;; m で入る: 右手 h t n s = 修飾キー、w / v = shift / ctrl、左手 . / o e u = 矢印
 (deflayer cursor_l
   @rem
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      up     _      _       _      _      _      _      _      _ _
        _      left   down   right  _       _      lctl   lalt   lsft   lmet   _      _
        _      _      _      _      _       _      @rem   lsft   lctl   _ _
@@ -316,7 +358,7 @@
 ;; k で入る: 左手 a o e u = 修飾キー、j / q = shift / ctrl、右手 c / h t n = 矢印
 (deflayer cursor_r
   @rem
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      up     _      _      _ _
        lmet   lsft   lalt   lctl   _       _      left   down   right  _      _      _
        _      lctl   lsft   @rem   _       _      _      _      _      _ _
@@ -335,7 +377,7 @@
 ;;           2 3 4 5 = スクロール (← ↓ ↑ →)
 (deflayer mouse_l
   @rem
-              @sc←   @sc↓   @sc↑   @sc→    _      _      _      _             _ _
+  _           @sc←   @sc↓   @sc↑   @sc→    _      _      _      _             _ _
        _      @ms↖   @ms↑   @ms↗   _       _      _      _      _      _      _ _
        _      @ms←   @ms↓   @ms→   _       _      lctl   lalt   lsft   lmet   _      mrgt
        _      @ms↙   _      @ms↘   _       _      @mfst  @rem   @mslw  _ _
@@ -348,7 +390,7 @@
 ;;           6 7 8 9 = スクロール (← ↓ ↑ →)
 (deflayer mouse_r
   @rem
-              _      _      _      _       @sc←   @sc↓   @sc↑   @sc→             _ _
+  _           _      _      _      _       @sc←   @sc↓   @sc↑   @sc→             _ _
        _      _      _      _      _       _      @ms↖   @ms↑   @ms↗   _      _ _
        lmet   lsft   lalt   lctl   _       _      @ms←   @ms↓   @ms→   _      _      mrgt
        _      @mslw  @rem   @mfst  _       _      @ms↙   _      @ms↘   _ _
@@ -365,7 +407,7 @@
 ;;           左手 . / o e u = スクロール、' , . p y = end pgdn ↑ pgup home
 (deflayer scroll_l
   @rem
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        end    pgdn   @sc↑   pgup   home    _      _      _      _      _      _ _
        _      @sc←   @sc↓   @sc→   _       _      lctl   lalt   lsft   lmet   _      mrgt
        _      _      _      _      _       _      @sfst_l _   @rem   @sslw_l _
@@ -377,7 +419,7 @@
 ;;           右手 c / h t n = スクロール、f g c r l = home pgup ↑ pgdn end
 (deflayer scroll_r
   @rem
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       home   pgup   @sc↑   pgdn   end    _ _
        lmet   lsft   lalt   lctl   _       _      @sc←   @sc↓   @sc→   _      _      mrgt
        @sslw_r @rem  _      @sfst_r _      _      _      _      _      _ _
@@ -389,7 +431,7 @@
 
 (deflayer scroll_l_fast
   _
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      @scf↑  _      _       _      _      _      _      _      _ _
        _      @scf←  @scf↓  @scf→  _       _      _      _      _      _      _      _
        _      _      _      _      _       _      _      _      _      _ _
@@ -399,7 +441,7 @@
 
 (deflayer scroll_l_slow
   _
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      @scs↑  _      _       _      _      _      _      _      _ _
        _      @scs←  @scs↓  @scs→  _       _      _      _      _      _      _      _
        _      _      _      _      _       _      _      _      _      _ _
@@ -409,7 +451,7 @@
 
 (deflayer scroll_r_fast
   _
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      @scf↑  _      _      _ _
        _      _      _      _       _      _      @scf←  @scf↓  @scf→  _      _      _
        _      _      _      _      _       _      _      _      _      _ _
@@ -419,7 +461,7 @@
 
 (deflayer scroll_r_slow
   _
-              _      _      _      _       _      _      _      _             _ _
+  _           _      _      _      _       _      _      _      _             _ _
        _      _      _      _      _       _      _      @scs↑  _      _      _ _
        _      _      _      _       _      _      @scs←  @scs↓  @scs→  _      _      _
        _      _      _      _      _       _      _      _      _      _ _
@@ -435,10 +477,27 @@
 ;; x / b で入る
 (deflayer greek
   @rem
-              2      _      _      _       _      _      _      9             _ _
+  _           2      _      _      _       _      _      _      9             _ _
        '      ,      .      @gr_p  @gr_y   @gr_f  @gr_g  @gr_c  @gr_r  @gr_l  _ _
        @gr_a  @gr_o  @gr_e  @gr_u  @gr_i   @gr_d  @gr_h  @gr_t  @gr_n  @gr_s  _      _
        _      @gr_q  @gr_j  @gr_k  @gr_x   @gr_b  @gr_m  @gr_w  @gr_v  @gr_z  lsft
+                               _ _ _
+             _ _ _ _
+)
+
+;; ---- symbol ----
+;; Space Cadet の Top キー相当。記号は Qwerty の位置 (Space Cadet と同じ位置) に置く。
+;; 固定中は ; (Qwerty の z の位置) も記号 (⌊) なので、トリガーでは解除できない。解除は esc だけ。
+;; z (Qwerty の / の位置) には記号がないので `_` のまま (タップで z、ホールドで同じ層)。
+;; 記号のない s w v と、2 9 は、修飾キーが足されて判定が崩れないように、ホールドなしにする
+
+;; ; / z で入る
+(deflayer symbol
+  @rem
+  @sy_grv     2      _      _      _       _      _      _      9             _ _
+       @sy_q  @sy_w  @sy_e  @sy_r  @sy_t   @sy_y  @sy_u  @sy_i  @sy_o  @sy_p  @sy_lbrc @sy_rbrc
+       @sy_a  @sy_s  @sy_d  @sy_f  @sy_g   @sy_h  @sy_j  @sy_k  @sy_l  s      _      _
+       @sy_z  @sy_x  @sy_c  @sy_v  @sy_b   @sy_n  @sy_m  w      v      _      _
                                _ _ _
              _ _ _ _
 )
