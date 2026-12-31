@@ -126,6 +126,7 @@ install-cui: install-bat
 	brew install kanata
 	brew tap laishulu/homebrew
 	brew install macism
+	brew install make
 	brew install mas
 	brew install meetingbar
 	brew install nushell
