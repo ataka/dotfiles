@@ -205,6 +205,12 @@ install-programming-python:
 install-keymap-drawer: install-programming-python
 	uv tool install --managed-python keymap-drawer
 
+# PyYAML はコマンドを持たず uv tool では入らないため、専用の仮想環境に入れる
+.PHONY: install-pyyaml
+install-pyyaml: install-programming-python
+	uv venv --managed-python --allow-existing ~/.local/share/venvs/pyyaml
+	uv pip install --python ~/.local/share/venvs/pyyaml/bin/python pyyaml
+
 .PHONY: install-programming-markdown
 install-programming-markdown:
 	brew install markdown
