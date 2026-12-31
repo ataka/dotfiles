@@ -11,8 +11,9 @@ require("hs.ipc")
 mouse = require("mouse")
 
 -- eventtap がガベージコレクションされないように、グローバル変数に入れて保持する
-greek = require("greek")
-greek.start()
+-- Space Cadet のシフトキー (ギリシャ語層と記号層)
+spacecadet = require("spacecadet")
+spacecadet.start()
 
 workspace = require("workspace")
 workspace.start()
