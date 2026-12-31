@@ -196,6 +196,14 @@ install-programming-ruby-version:
 install-programming-ruby-gems:
 	gem install asciidoctor
 
+.PHONY: install-programming-python
+install-programming-python:
+	brew install uv
+
+.PHONY: install-keymap-drawer
+install-keymap-drawer: install-programming-python
+	uv tool install --managed-python keymap-drawer
+
 .PHONY: install-programming-markdown
 install-programming-markdown:
 	brew install markdown
